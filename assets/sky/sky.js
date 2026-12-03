@@ -64,35 +64,50 @@ function area(str,size){
  return {w:left+width+5,h:asc+desc+4,dx:left+2.5,dy:asc+2};
 }
 function markerRadius(mag){return 0.66+1.9*Math.pow(10,-.18*(mag+1.46));}
+// Every visible catalogued α, β, and γ within the user's magnitude limit
+// gets a label; retain the original bright-star rule for other Bayer letters.
+const primary=s=>typeof s.bayer==='string'&&/^[αβγ]/u.test(s.bayer);
+const markGreen=s=>primary(s)&&!s.bn;
 function labelable(stars){
  const picked=[];
- for(const s of stars.filter(s=>s.mag<=2.5&&s.bayer).sort((a,b)=>a.mag-b.mag)){
-  const existing=picked.find(t=>s.bn&&t.bn===s.bn&&t.con===s.con&&Math.hypot(s.x-t.x,s.y-t.y)<3);
-  if(existing){existing.codes.push(s.bayer);continue;}
-  picked.push({...s,codes:[s.bayer]});
+ const eligible=stars.filter(s=>s.bayer&&(primary(s)||s.mag<=2.5)).sort((a,b)=>a.mag-b.mag);
+ for(const s of eligible){
+  // At this scale, close components with the same name or Bayer letter share
+  // one label, but each keeps its own plotted position.
+  const existing=picked.find(t=>t.con===s.con&&t.bn===s.bn&&markGreen(t)===markGreen(s)
+   &&(s.bn||s.bayer[0]===t.bayer[0])&&Math.hypot(s.x-t.x,s.y-t.y)<3);
+  if(existing){
+   if(!existing.codes.includes(s.bayer))existing.codes.push(s.bayer);
+   existing.members.push(s);
+   continue;
+  }
+  picked.push({...s,codes:[s.bayer],members:[s]});
  }
- return picked.map(s=>({...s,label:s.bn?s.bn+' ('+s.codes.join(', ')+')':s.codes.join(', ')}));
+ return picked.map(s=>({...s,required:s.members.some(primary),label:s.bn?s.bn+' ('+s.codes.join(', ')+')':s.codes.join(', ')}));
 }
 function arrange(stars,figures,settings){
  if(settings.mode==='practice')return {starLabels:[],figLabels:[],leaders:[]};
- const red=labelable(stars), occupied=[], placed=[], figLabels=[], leaders=[];
- const bright=new Set(red.map(s=>s.i));
- const order=red.slice().sort((a,b)=>{
-  const crowd=s=>red.filter(p=>p!==s&&Math.hypot(s.x-p.x,s.y-p.y)<27).length+Math.max(0,Math.hypot(s.x-CX,s.y-CY)-R+24)/9;
-  return crowd(b)-crowd(a)||a.mag-b.mag;
- });
- for(const s of order){
-  const m=area(s.label,STAR_SIZE), rr=markerRadius(s.mag);let best;
-  for(const step of [4,6,9,13,18,25]){
+ const candidates=labelable(stars), occupied=[], placed=[], figLabels=[], leaders=[];
+ const marks=candidates.flatMap(s=>s.members), bright=new Set(marks.map(s=>s.i));
+ const crowd=s=>marks.filter(p=>p.i!==s.i&&Math.hypot(s.x-p.x,s.y-p.y)<27).length+Math.max(0,Math.hypot(s.x-CX,s.y-CY)-R+24)/9;
+ const order=candidates.map(s=>({s,rank:crowd(s)})).sort((a,b)=>Number(b.s.required)-Number(a.s.required)||b.rank-a.rank||a.s.mag-b.s.mag);
+ for(const {s} of order){
+  const m=area(s.label,STAR_SIZE), rr=markerRadius(s.mag), ownMembers=new Set(s.members.map(p=>p.i));let best;
+  const place=(b,uy)=>{
+   if(!inside(b)||occupied.some(c=>overlap(b,c))||marks.some(p=>dist(p,b)<markerRadius(p.mag)+3))return;
+   const own=dist(s,b);
+   let other=Infinity,fainter=0;
+   for(const p of marks)if(!ownMembers.has(p.i))other=Math.min(other,dist(p,b));
+   for(const p of stars)if(!bright.has(p.i)&&dist(p,b)<markerRadius(p.mag)+1)fainter++;
+   const cost=Math.abs(own-rr-4)*1.4+Math.max(0,own+3-other)*2.2+fainter*3+(uy+.5)*.12;
+   if(!best||cost<best.cost)best={s,b,cost,own,other};
+  };
+  for(const step of [4,6,9,13,18,25,33,44,58,75,96]){
+   if(step>25&&(best||!s.required))break;
    for(let a=0;a<24;a++){
     const ux=Math.cos(a*Math.PI/12),uy=Math.sin(a*Math.PI/12);
     const reach=Math.min((m.w/2)/Math.max(.001,Math.abs(ux)),(m.h/2)/Math.max(.001,Math.abs(uy)));
-    const b={...m,x:s.x+ux*(reach+rr+step)-m.w/2,y:s.y+uy*(reach+rr+step)-m.h/2};
-    if(!inside(b)||occupied.some(c=>overlap(b,c))||red.some(p=>dist(p,b)<markerRadius(p.mag)+3))continue;
-    const own=dist(s,b), other=Math.min(Infinity,...red.filter(p=>p!==s).map(p=>dist(p,b)));
-    const fainter=stars.filter(p=>!bright.has(p.i)&&dist(p,b)<markerRadius(p.mag)+1).length;
-    const cost=Math.abs(own-rr-4)*1.4+Math.max(0,own+3-other)*2.2+fainter*3+(uy+.5)*.12;
-    if(!best||cost<best.cost)best={s,b,cost,own,other};
+    place({...m,x:s.x+ux*(reach+rr+step)-m.w/2,y:s.y+uy*(reach+rr+step)-m.h/2},uy);
    }
   }
   if(best){placed.push(best);occupied.push(best.b);}
@@ -103,7 +118,7 @@ function arrange(stars,figures,settings){
   let best;
   const select=(px,py,m,size)=>{
    const b={...m,x:px-m.w/2,y:py-m.h/2};
-   if(!inside(b,3)||occupied.some(c=>overlap(b,c))||red.some(p=>dist(p,b)<markerRadius(p.mag)+3)||stars.some(p=>dist(p,b)<markerRadius(p.mag)+.8))return;
+   if(!inside(b,3)||occupied.some(c=>overlap(b,c))||marks.some(p=>dist(p,b)<markerRadius(p.mag)+3)||stars.some(p=>dist(p,b)<markerRadius(p.mag)+.8))return;
    const center=Math.hypot(px-f.center.x,py-f.center.y);
    const near=Math.min(...f.anchors.map(p=>Math.hypot(px-p.x,py-p.y)));
    const cost=.75*center+.25*near+(CONST_SIZE-size)*11;
@@ -131,7 +146,7 @@ function arrange(stars,figures,settings){
   if(best){figLabels.push(best);occupied.push(best.b);}
  }
  for(const {s,b,own,other} of placed){
-  const crowded=red.some(p=>p!==s&&Math.hypot(s.x-p.x,s.y-p.y)<20);
+  const crowded=marks.some(p=>p.i!==s.i&&Math.hypot(s.x-p.x,s.y-p.y)<20);
   if(own<11&&other>own+5&&!crowded)continue;
   const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
   const attach=[{x:clamp(s.x,b.x,b.x+b.w),y:clamp(s.y,b.y,b.y+b.h)}];
@@ -142,7 +157,7 @@ function arrange(stars,figures,settings){
    if(start>=end)continue;
    const points=Array.from({length:14},(_,i)=>{const t=(start+(end-start)*i/13)/d;return {x:s.x+dx*t,y:s.y+dy*t};});
    if(points.some(p=>occupied.some(c=>c!==b&&dist(p,c)<1.4)||stars.some(q=>q.i!==s.i&&Math.hypot(p.x-q.x,p.y-q.y)<markerRadius(q.mag)+.65)||leaders.some(l=>l.points.some(q=>Math.hypot(p.x-q.x,p.y-q.y)<1.6))))continue;
-   leaders.push({a:points[0],b:points.at(-1),points});break;
+   leaders.push({a:points[0],b:points.at(-1),points,green:markGreen(s)});break;
   }
  }
  return {starLabels:placed,figLabels,leaders};
@@ -150,7 +165,7 @@ function arrange(stars,figures,settings){
 const polyline=p=>p.map((v,i)=>(i?'L':'M')+fmt(v.x)+' '+fmt(v.y)).join('');
 function draw(s,sky){
  const mode=s.mode, print=mode==='print', layout=arrange(sky.stars,sky.figures,s);
- const ink='#17232e', paper='#fff', red=print?'#171717':'#b91826', gray=print?'#565656':'#526474', guide=print?'#747474':'#879aab';
+ const ink='#17232e', paper='#fff', red=print?'#171717':'#b91826', green=print?'#171717':'#07583a', gray=print?'#565656':'#526474', guide=print?'#747474':'#879aab';
  const blue=print?'#3a3a3a':'#2669bd', ecl=print?'#171717':'#bd3941';
  const svg=svgElement('svg',{width:W,height:H,viewBox:'0 0 '+W+' '+H,role:'img','aria-labelledby':'sky-title sky-description',id:'sky-svg',style:'background:#fff; font-family:Kalpurush,serif'});
  svg.append(svgElement('title',{id:'sky-title'},'বাংলা তারাচিত্র: '+s.date+' '+s.time+' UTC'+s.offset),
@@ -164,19 +179,19 @@ function draw(s,sky){
  if(sky.equator)g.append(svgElement('path',{d:polyline(sky.equator),fill:'none',stroke:blue,'stroke-width':1.3,'stroke-dasharray':print?'4 3':'none'}));
  if(sky.ecliptic)g.append(svgElement('path',{d:polyline(sky.ecliptic),fill:'none',stroke:ecl,'stroke-width':1.3}));
  svg.append(svgElement('circle',{cx:CX,cy:CY,r:R,fill:'none',stroke:ink,'stroke-width':1.35}));
- const tagged=new Set(layout.starLabels.map(x=>x.s.i));
+ const tagged=new Set(layout.starLabels.flatMap(x=>x.s.members.map(p=>p.i)));
  const stars=sky.stars.slice().sort((a,b)=>Number(tagged.has(a.i))-Number(tagged.has(b.i))||b.mag-a.mag);
  for(const p of stars){
   const marked=tagged.has(p.i);
-  svg.append(svgElement('circle',{cx:fmt(p.x),cy:fmt(p.y),r:fmt(markerRadius(p.mag)+(marked?.32:0)),fill:marked?red:ink,'data-star':p.hip??'','data-labeled':marked?'1':'0'}));
+  svg.append(svgElement('circle',{cx:fmt(p.x),cy:fmt(p.y),r:fmt(markerRadius(p.mag)+(marked?.32:0)),fill:marked?(markGreen(p)?green:red):ink,'data-star':p.hip??'','data-catalog-index':p.i,'data-labeled':marked?'1':'0','data-note':marked?(markGreen(p)?'greek-only':'regular'):'none'}));
  }
- for(const l of layout.leaders)svg.append(svgElement('line',{x1:fmt(l.a.x),y1:fmt(l.a.y),x2:fmt(l.b.x),y2:fmt(l.b.y),stroke:red,'stroke-width':.65,'stroke-opacity':.73,'data-leader':'1'}));
- function boxText(b,text,size,fill,abbr){
+ for(const l of layout.leaders)svg.append(svgElement('line',{x1:fmt(l.a.x),y1:fmt(l.a.y),x2:fmt(l.b.x),y2:fmt(l.b.y),stroke:l.green?green:red,'stroke-width':.65,'stroke-opacity':.73,'data-leader':'1'}));
+ function boxText(b,text,size,fill,attrs){
   svg.append(svgElement('rect',{x:fmt(b.x),y:fmt(b.y),width:fmt(b.w),height:fmt(b.h),rx:1,fill:paper,'fill-opacity':.94,'data-label-bg':'1'}));
-  svg.append(svgElement('text',{x:fmt(b.x+b.dx),y:fmt(b.y+b.dy),fill,'font-size':size,...(abbr?{'data-constellation':abbr}:{'data-star-label':'1'})},text));
+  svg.append(svgElement('text',{x:fmt(b.x+b.dx),y:fmt(b.y+b.dy),fill,'font-size':size,...attrs},text));
  }
- for(const l of layout.figLabels)boxText(l.b,l.label,l.size,gray,l.abbr);
- for(const {s:p,b} of layout.starLabels)boxText(b,p.label,STAR_SIZE,'#171717');
+ for(const l of layout.figLabels)boxText(l.b,l.label,l.size,gray,{'data-constellation':l.abbr});
+ for(const {s:p,b} of layout.starLabels)boxText(b,p.label,STAR_SIZE,'#171717',{'data-star-label':'1','data-catalog-indices':p.members.map(v=>v.i).join(','),'data-bayer':p.codes.join(',')});
  const dirs=['উত্তর','উত্তর-পূর্ব','পূর্ব','দক্ষিণ-পূর্ব','দক্ষিণ','দক্ষিণ-পশ্চিম','পশ্চিম','উত্তর-পশ্চিম'];
  if(s.directions)for(const [i,d] of dirs.entries()){
   const a=i*Math.PI/4, r=R+19,x=CX-r*Math.sin(a),y=CY-r*Math.cos(a);
@@ -190,6 +205,13 @@ function draw(s,sky){
  let ly=32;
  for(const [enabled,color,label] of [[s.equator,blue,'খ-বিষুবরেখা'],[s.ecliptic,ecl,'সৌরপথ']])if(enabled){
   svg.append(svgElement('line',{x1:395,x2:417,y1:ly-4,y2:ly-4,stroke:color,'stroke-width':1.5,'stroke-dasharray':print&&color===blue?'4 3':'none'}),t(424,ly,label,11));ly+=18;
+ }
+ if(!print&&mode!=='practice'&&layout.starLabels.some(l=>markGreen(l.s))){
+  svg.append(
+   svgElement('circle',{cx:26,cy:779,r:2.7,fill:green,'data-legend':'greek-only'}),
+   t(34,782,'বাংলা নাম নেই: α, β ও γ',11,'start',gray),
+   svgElement('circle',{cx:158,cy:779,r:2.7,fill:red,'data-legend':'regular'}),
+   t(166,782,'অন্যান্য চিহ্নিত তারা',11,'start',gray));
  }
  svg.append(t(23,798,'HYG v4.1 · Stellarium Modern · CC BY-SA 4.0',11,'start',gray),t(23,815,'খ-মধ্য কেন্দ্রিক সমদূরত্ব প্রক্ষেপণ',11,'start',gray));
  const author=svgElement('a',{href:dictionary,'aria-label':credit});
