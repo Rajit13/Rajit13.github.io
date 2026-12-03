@@ -278,7 +278,7 @@ $('zoom').addEventListener('click',()=>{const active=chart.classList.toggle('zoo
 window.addEventListener('hashchange',()=>{for(const id of switches)$(id).checked=true;restore();requestDraw();});
 restore();
 try{
- const [catalog,font]=await Promise.all([fetch(new URL('./catalog.json?v=2',import.meta.url)),fetch(new URL('./kalpurush.ttf',import.meta.url))]);
+ const [catalog,font]=await Promise.all([fetch(new URL('./catalog.json?v=5',import.meta.url)),fetch(new URL('./kalpurush.ttf',import.meta.url))]);
  if(!catalog.ok||!font.ok||!globalThis.Astronomy)throw Error('Missing data or engine');
  [data,embeddedFont]=await Promise.all([catalog.json(),font.blob().then(readFont),document.fonts.load('12px Kalpurush')]);
  redraw();
