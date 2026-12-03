@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="অক্ষাংশ, দ্রাঘিমাংশ, তারিখ ও সময় দিয়ে বাংলা তারাচিত্র তৈরি করুন। PNG বা SVG ডাউনলোড করুন।">
+<title>বাংলা তারাচিত্র তৈরি করুন · Fahim Rajit Hossain</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cpath fill=%27%2387cbe9%27 d=%27M12 0l2.8 9.2L24 12l-9.2 2.8L12 24l-2.8-9.2L0 12l9.2-2.8z%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/sky/sky.css">
+<script defer src="assets/sky/astronomy.min.js"></script>
+<script type="module" src="assets/sky/sky.js"></script>
+</head>
+<body>
+<header class="mast">
+ <div class="wrap nav"><a href="index.html">Fahim Rajit Hossain</a><a href="astro-bangla-dict.html#bn-star-names">তারার বাংলা নাম ও মাসিক মানচিত্র ↗</a></div>
+</header>
+<main class="wrap">
+ <section class="intro" aria-labelledby="page-title">
+  <p class="eyebrow">পর্যবেক্ষণমূলক জ্যোতির্বিজ্ঞান</p>
+  <h1 id="page-title">নিজের বাংলা তারাচিত্র তৈরি করুন</h1>
+  <p>স্থান, তারিখ ও সময় বদলে দেখুন দিগন্তের ওপরে কোন তারাগুলো থাকবে। লাল বিন্দু দিয়ে নাম বা চিহ্ন দেওয়া তারাগুলো দেখানো হয়েছে।</p>
+ </section>
+ <div class="workspace">
+  <form id="controls" class="panel" novalidate>
+   <fieldset>
+    <legend>স্থান ও সময়</legend>
+    <div class="fields">
+     <label>অক্ষাংশ<span class="hint">উত্তর +, দক্ষিণ −</span><input id="lat" type="number" min="-90" max="90" step="any" value="23.8103" required></label>
+     <label>দ্রাঘিমাংশ<span class="hint">পূর্ব +, পশ্চিম −</span><input id="lon" type="number" min="-180" max="180" step="any" value="90.4125" required></label>
+     <label>স্থানীয় তারিখ<input id="date" type="date" min="1900-01-01" max="2100-12-31" required></label>
+     <label>স্থানীয় সময়<input id="time" type="time" value="21:00" required></label>
+     <label class="wide">UTC থেকে সময়ের পার্থক্য<input id="offset" type="text" value="+06:00" maxlength="6" spellcheck="false" aria-describedby="offset-note" required></label>
+    </div>
+    <p id="offset-note" class="hint">ঢাকা: +06:00। অন্য স্থানের জন্য নির্বাচিত তারিখে প্রযোজ্য UTC পার্থক্য দিন।</p>
+    <div class="row small"><button type="button" id="dhaka" class="secondary">ঢাকা</button><button type="button" id="now" class="secondary">এখন</button></div>
+   </fieldset>
+   <fieldset>
+    <legend>মানচিত্রের ধরন</legend>
+    <label>দেখার ধরন
+     <select id="mode"><option value="bangla">বাংলা নামসহ</option><option value="practice">নাম ছাড়া অনুশীলন</option><option value="print">সাদা-কালো মুদ্রণ</option></select>
+    </label>
+    <label class="range">তারার মানের সীমা <output id="mag-value" for="mag">৪.৫</output><input id="mag" type="range" min="2" max="4.5" step="0.1" value="4.5"></label>
+    <div class="toggles">
+     <label><input id="lines" type="checkbox" checked> তারামণ্ডলের রেখা</label>
+     <label><input id="constnames" type="checkbox" checked> তারামণ্ডলের নাম</label>
+     <label><input id="equator" type="checkbox" checked> খ-বিষুবরেখা</label>
+     <label><input id="ecliptic" type="checkbox" checked> সৌরপথ</label>
+     <label><input id="grid" type="checkbox" checked> উন্নতি বৃত্ত</label>
+    </div>
+   </fieldset>
+   <p id="form-error" class="error" role="alert" hidden></p>
+  </form>
+  <section aria-label="তারাচিত্র">
+   <div class="chart-panel">
+    <div id="chart" class="chart-scroll" aria-busy="true"><p class="loading">তারার তথ্য লোড হচ্ছে…</p></div>
+    <div class="row actions">
+     <button id="png" type="button" disabled>PNG ডাউনলোড</button>
+     <button id="svg" type="button" class="secondary" disabled>SVG ডাউনলোড</button>
+     <button id="share" type="button" class="secondary" disabled>লিংক কপি করুন</button>
+     <button id="zoom" type="button" class="secondary" aria-pressed="false" disabled>বড় করে দেখুন</button>
+    </div>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <input id="share-url" type="url" readonly aria-label="শেয়ার করার লিংক" hidden>
+   </div>
+   <noscript><p class="error">তারাচিত্র তৈরি করতে ব্রাউজারে JavaScript চালু করুন।</p></noscript>
+  </section>
+ </div>
+ <footer>
+  <p>দিগন্তের বৃত্তের কেন্দ্রে খ-মধ্য, উত্তর ওপরে, পূর্ব বামে। মানচিত্রে কেবল তারা দেখানো হয়; গ্রহ, চাঁদ, মেঘ বা স্থানীয় বাধা ধরা হয় না।</p>
+  <p>তথ্য: <a href="https://github.com/astronexus/HYG-Database">HYG v4.1 (David Nash)</a> ও <a href="https://github.com/Stellarium/stellarium/tree/master/skycultures/modern">Stellarium Modern</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>); বাংলা নাম: <a href="astro-bangla-dict.html#bn-star-names">বাংলা জ্যোতির্বিজ্ঞান অভিধান</a>। গণনা: <a href="https://github.com/cosinekitty/astronomy">Astronomy Engine</a>।</p>
+ </footer>
+</main>
+</body>
+</html>

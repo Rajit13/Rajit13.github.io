@@ -1,0 +1,16 @@
+Map design © Fahim Rajit Hossain.
+The map credit does not claim ownership of the underlying catalogs.
+
+catalog.json is a reduced and reformatted HYG v4.1 subset by David Nash / AstroNexus,
+containing stars to visual magnitude 4.5 and constellation-line endpoints.
+Source: https://github.com/astronexus/HYG-Database/tree/main/hyg/CURRENT
+The modern constellation line data comes from the Stellarium team.
+Source: https://github.com/Stellarium/stellarium/tree/master/skycultures/modern
+HYG and Stellarium modern text and data are CC BY-SA 4.0:
+https://creativecommons.org/licenses/by-sa/4.0/
+The adapted catalog as distributed here retains that license.
+Bengali names are taken from Fahim Rajit Hossain's astronomy dictionary:
+https://rajit13.github.io/astro-bangla-dict.html#bn-star-names
+
+Astronomy Engine 2.1.19 © Don Cross, MIT; see astronomy-LICENSE.txt.
+Noto Serif Bengali is subsetted and embedded for Bengali font portability; see NotoSerifBengali-OFL.txt.
