@@ -1,4 +1,4 @@
-import {buildSky,fromLocal,W,H,CX,CY,R} from './engine.js';
+import {buildSky,fromLocal,W,H,CX,CY,R} from './engine.js?v=2';
 
 const $=id=>document.getElementById(id);
 const form=$('controls'),chart=$('chart'),status=$('status'),err=$('form-error');
@@ -92,18 +92,38 @@ function arrange(stars,figures,settings){
   }
   if(best){placed.push(best);occupied.push(best.b);}
  }
- if(settings.constnames)for(const f of figures){
-  if(!f.bn||!f.center)continue;
-  const m=area(f.bn,12.5);
-  let finished=false;
-  for(const d of [0,12,22,33,46]){
-   for(let a=0;a<(d?8:1);a++){
-    const x=f.center.x+d*Math.cos(a*Math.PI/4)-m.w/2,y=f.center.y+d*Math.sin(a*Math.PI/4)-m.h/2,b={...m,x,y};
-    if(!inside(b)||occupied.some(c=>overlap(b,c))||red.some(p=>dist(p,b)<markerRadius(p.mag)+3)||stars.some(p=>dist(p,b)<markerRadius(p.mag)))continue;
-    figLabels.push({b,label:f.bn});occupied.push(b);finished=true;break;
+ // Keep a name for every above-horizon stick figure, even if only a short
+ // portion is visible. Search around the visible figure, never over a marker.
+ if(settings.constnames)for(const f of figures.filter(f=>f.center).sort((a,b)=>a.weight-b.weight)){
+  let best;
+  const select=(px,py,m,size)=>{
+   const b={...m,x:px-m.w/2,y:py-m.h/2};
+   if(!inside(b,3)||occupied.some(c=>overlap(b,c))||red.some(p=>dist(p,b)<markerRadius(p.mag)+3)||stars.some(p=>dist(p,b)<markerRadius(p.mag)+.8))return;
+   const center=Math.hypot(px-f.center.x,py-f.center.y);
+   const near=Math.min(...f.anchors.map(p=>Math.hypot(px-p.x,py-p.y)));
+   const cost=.75*center+.25*near+(12.5-size)*11;
+   if(!best||cost<best.cost)best={b,label:f.bn,abbr:f.abbr,cost,size};
+  };
+  for(const size of [12.5,11,10]){
+   const m=area(f.bn,size);
+   for(const d of [0,4,8,12,16,20,24,29,34,39,44,49,54,59,64,69,75,81,87,94,102]){
+    if(best&&.75*d+(12.5-size)*11>best.cost)break;
+    const n=d?Math.max(12,Math.ceil(2*Math.PI*d/4)):1;
+    for(let a=0;a<n;a++){
+     const t=2*Math.PI*a/n;
+     select(f.center.x+d*Math.cos(t),f.center.y+d*Math.sin(t),m,size);
+    }
    }
-   if(finished)break;
   }
+  // Find the nearest free spot on a denser grid in exceptionally crowded views.
+  if(!best){
+   const size=10,m=area(f.bn,size);
+   for(let py=CY-R+6;py<CY+R-6;py+=4)for(let px=CX-R+6;px<CX+R-6;px+=4){
+    if(best&&.75*Math.hypot(px-f.center.x,py-f.center.y)+(12.5-size)*11>best.cost)continue;
+    select(px,py,m,size);
+   }
+  }
+  if(best){figLabels.push(best);occupied.push(best.b);}
  }
  for(const {s,b,own,other} of placed){
   const crowded=red.some(p=>p!==s&&Math.hypot(s.x-p.x,s.y-p.y)<20);
@@ -125,7 +145,7 @@ function arrange(stars,figures,settings){
 const polyline=p=>p.map((v,i)=>(i?'L':'M')+fmt(v.x)+' '+fmt(v.y)).join('');
 function draw(s,sky){
  const mode=s.mode, print=mode==='print', layout=arrange(sky.stars,sky.figures,s);
- const ink='#17232e', paper='#fff', red=print?'#171717':'#b91826', gray=print?'#4b4b4b':'#546473', guide=print?'#747474':'#879aab';
+ const ink='#17232e', paper='#fff', red=print?'#171717':'#b91826', gray=print?'#3f3f3f':'#3f5465', guide=print?'#747474':'#879aab';
  const blue=print?'#3a3a3a':'#2669bd', ecl=print?'#171717':'#bd3941';
  const svg=svgElement('svg',{width:W,height:H,viewBox:'0 0 '+W+' '+H,role:'img','aria-labelledby':'sky-title sky-description',id:'sky-svg',style:'background:#fff; font-family:ChartBN,serif'});
  svg.append(svgElement('title',{id:'sky-title'},'বাংলা তারাচিত্র: '+s.date+' '+s.time+' UTC'+s.offset),
@@ -146,11 +166,11 @@ function draw(s,sky){
   svg.append(svgElement('circle',{cx:fmt(p.x),cy:fmt(p.y),r:fmt(markerRadius(p.mag)+(marked?.32:0)),fill:marked?red:ink,'data-star':p.hip??'','data-labeled':marked?'1':'0'}));
  }
  for(const l of layout.leaders)svg.append(svgElement('line',{x1:fmt(l.a.x),y1:fmt(l.a.y),x2:fmt(l.b.x),y2:fmt(l.b.y),stroke:red,'stroke-width':.65,'stroke-opacity':.73,'data-leader':'1'}));
- function boxText(b,text,size,fill){
+ function boxText(b,text,size,fill,abbr){
   svg.append(svgElement('rect',{x:fmt(b.x),y:fmt(b.y),width:fmt(b.w),height:fmt(b.h),rx:1,fill:paper,'fill-opacity':.94,'data-label-bg':'1'}));
-  svg.append(svgElement('text',{x:fmt(b.x+b.dx),y:fmt(b.y+b.dy),fill,'font-size':size},text));
+  svg.append(svgElement('text',{x:fmt(b.x+b.dx),y:fmt(b.y+b.dy),fill,'font-size':size,...(abbr?{'data-constellation':abbr}:{})},text));
  }
- for(const l of layout.figLabels)boxText(l.b,l.label,12.5,gray);
+ for(const l of layout.figLabels)boxText(l.b,l.label,l.size,gray,l.abbr);
  for(const {s:p,b} of layout.starLabels)boxText(b,p.label,11.5,ink);
  const dirs=['উত্তর','উত্তর-পূর্ব','পূর্ব','দক্ষিণ-পূর্ব','দক্ষিণ','দক্ষিণ-পশ্চিম','পশ্চিম','উত্তর-পশ্চিম'];
  for(const [i,d] of dirs.entries()){
@@ -228,7 +248,7 @@ $('zoom').addEventListener('click',()=>{const active=chart.classList.toggle('zoo
 window.addEventListener('hashchange',()=>{for(const id of switches)$(id).checked=true;restore();requestDraw();});
 restore();
 try{
- const [catalog,font]=await Promise.all([fetch(new URL('./catalog.json',import.meta.url)),fetch(new URL('./noto-serif-bengali.woff',import.meta.url))]);
+ const [catalog,font]=await Promise.all([fetch(new URL('./catalog.json?v=2',import.meta.url)),fetch(new URL('./noto-serif-bengali.woff',import.meta.url))]);
  if(!catalog.ok||!font.ok||!globalThis.Astronomy)throw Error('Missing data or engine');
  [data,embeddedFont]=await Promise.all([catalog.json(),font.blob().then(readFont),document.fonts.load('12px ChartBN')]);
  redraw();

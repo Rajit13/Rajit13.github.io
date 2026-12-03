@@ -38,19 +38,23 @@ export function buildSky(A,data,settings){
  const figures=[];
  if(settings.lines||settings.constnames){
   for(const [abbr,bn,segments] of data.figures){
-   const paths=[], centers=[];
+   const paths=[], anchors=[];
+   let weight=0, x=0, y=0;
    for(const [i,j] of segments){
-    const a=vectors[i],b=vectors[j];
-    if(a[2]<0&&b[2]<0)continue;
-    if(settings.lines){
-     const p=[];
-     for(let k=0;k<=12;k++)p.push(project(a.map((v,d)=>v+(b[d]-v)*k/12)));
-     paths.push(p);
+    let a=vectors[i],b=vectors[j];
+    if(Math.max(a[2],b[2])<=0)continue;
+    const lerp=(a,b,t)=>a.map((v,d)=>v+(b[d]-v)*t);
+    if(a[2]<0)a=lerp(a,b,a[2]/(a[2]-b[2]));
+    if(b[2]<0)b=lerp(b,a,b[2]/(b[2]-a[2]));
+    const p=Array.from({length:13},(_,k)=>project(lerp(a,b,k/12)));
+    if(settings.lines)paths.push(p);
+    for(let k=1;k<p.length;k++){
+     const l=Math.hypot(p[k].x-p[k-1].x,p[k].y-p[k-1].y);
+     weight+=l;x+=l*(p[k].x+p[k-1].x)/2;y+=l*(p[k].y+p[k-1].y)/2;
     }
-    for(const k of [i,j])if(coords[k].alt>8*RAD)centers.push(coords[k]);
+    anchors.push(p[0],p[3],p[6],p[9],p[12]);
    }
-   const n=centers.length;
-   figures.push({abbr,bn,paths,center:n>=3?centers.reduce((r,p)=>({x:r.x+p.x/n,y:r.y+p.y/n}),{x:0,y:0}):null});
+   figures.push({abbr,bn,paths,anchors,weight,center:weight?{x:x/weight,y:y/weight}:null});
   }
  }
  const line=(ecliptic)=>Array.from({length:721},(_,i)=>{
