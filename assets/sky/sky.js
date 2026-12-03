@@ -2,9 +2,14 @@ import {buildSky,fromLocal,W,H,CX,CY,R} from './engine.js?v=2';
 
 const $=id=>document.getElementById(id);
 const form=$('controls'),chart=$('chart'),status=$('status'),err=$('form-error');
-const buttons=['png','svg','share','zoom'], switches=['lines','constnames','equator','ecliptic','grid'];
+const buttons=['png','svg','share','zoom'], switches=['lines','constnames','equator','ecliptic','grid','directions'];
 const name='Fahim Rajit Hossain', credit='Map © '+name;
 const dictionary='https://rajit13.github.io/astro-bangla-dict.html#bn-star-names';
+const STAR_SIZE=8, CONST_SIZE=10.67;
+const cities={
+ dhaka:{lat:'23.8103',lon:'90.4125',title:'ঢাকার তারাচিত্র'},
+ rajshahi:{lat:'24.3740',lon:'88.60114',title:'রাজশাহীর তারাচিত্র'}
+};
 const xmlns='http://www.w3.org/2000/svg';
 const bangla=(value)=>String(value).replace(/[0-9]/g,d=>'০১২৩৪৫৬৭৮৯'[Number(d)]);
 const months=['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
@@ -51,7 +56,7 @@ const overlap=(a,b,g=3)=>!(a.x+a.w+g<b.x||b.x+b.w+g<a.x||a.y+a.h+g<b.y||b.y+b.h+
 const inside=(b,m=2)=>[b.x,b.x+b.w].every(x=>[b.y,b.y+b.h].every(y=>Math.hypot(x-CX,y-CY)<R-m));
 const fmt=x=>Number(x.toFixed(2));
 function area(str,size){
- metrics.font=size+'px ChartBN, serif';
+ metrics.font=size+'px Kalpurush, serif';
  const t=metrics.measureText(str);
  const left=Math.max(0,t.actualBoundingBoxLeft||0);
  const width=Math.max(t.width,t.actualBoundingBoxRight||0);
@@ -77,7 +82,7 @@ function arrange(stars,figures,settings){
   return crowd(b)-crowd(a)||a.mag-b.mag;
  });
  for(const s of order){
-  const m=area(s.label,11.5), rr=markerRadius(s.mag);let best;
+  const m=area(s.label,STAR_SIZE), rr=markerRadius(s.mag);let best;
   for(const step of [4,6,9,13,18,25]){
    for(let a=0;a<24;a++){
     const ux=Math.cos(a*Math.PI/12),uy=Math.sin(a*Math.PI/12);
@@ -101,13 +106,13 @@ function arrange(stars,figures,settings){
    if(!inside(b,3)||occupied.some(c=>overlap(b,c))||red.some(p=>dist(p,b)<markerRadius(p.mag)+3)||stars.some(p=>dist(p,b)<markerRadius(p.mag)+.8))return;
    const center=Math.hypot(px-f.center.x,py-f.center.y);
    const near=Math.min(...f.anchors.map(p=>Math.hypot(px-p.x,py-p.y)));
-   const cost=.75*center+.25*near+(12.5-size)*11;
+   const cost=.75*center+.25*near+(CONST_SIZE-size)*11;
    if(!best||cost<best.cost)best={b,label:f.bn,abbr:f.abbr,cost,size};
   };
-  for(const size of [12.5,11,10]){
+  for(const size of [CONST_SIZE,10,9.5]){
    const m=area(f.bn,size);
    for(const d of [0,4,8,12,16,20,24,29,34,39,44,49,54,59,64,69,75,81,87,94,102]){
-    if(best&&.75*d+(12.5-size)*11>best.cost)break;
+    if(best&&.75*d+(CONST_SIZE-size)*11>best.cost)break;
     const n=d?Math.max(12,Math.ceil(2*Math.PI*d/4)):1;
     for(let a=0;a<n;a++){
      const t=2*Math.PI*a/n;
@@ -117,9 +122,9 @@ function arrange(stars,figures,settings){
   }
   // Find the nearest free spot on a denser grid in exceptionally crowded views.
   if(!best){
-   const size=10,m=area(f.bn,size);
+   const size=9.5,m=area(f.bn,size);
    for(let py=CY-R+6;py<CY+R-6;py+=4)for(let px=CX-R+6;px<CX+R-6;px+=4){
-    if(best&&.75*Math.hypot(px-f.center.x,py-f.center.y)+(12.5-size)*11>best.cost)continue;
+    if(best&&.75*Math.hypot(px-f.center.x,py-f.center.y)+(CONST_SIZE-size)*11>best.cost)continue;
     select(px,py,m,size);
    }
   }
@@ -145,11 +150,11 @@ function arrange(stars,figures,settings){
 const polyline=p=>p.map((v,i)=>(i?'L':'M')+fmt(v.x)+' '+fmt(v.y)).join('');
 function draw(s,sky){
  const mode=s.mode, print=mode==='print', layout=arrange(sky.stars,sky.figures,s);
- const ink='#17232e', paper='#fff', red=print?'#171717':'#b91826', gray=print?'#3f3f3f':'#3f5465', guide=print?'#747474':'#879aab';
+ const ink='#17232e', paper='#fff', red=print?'#171717':'#b91826', gray=print?'#565656':'#526474', guide=print?'#747474':'#879aab';
  const blue=print?'#3a3a3a':'#2669bd', ecl=print?'#171717':'#bd3941';
- const svg=svgElement('svg',{width:W,height:H,viewBox:'0 0 '+W+' '+H,role:'img','aria-labelledby':'sky-title sky-description',id:'sky-svg',style:'background:#fff; font-family:ChartBN,serif'});
+ const svg=svgElement('svg',{width:W,height:H,viewBox:'0 0 '+W+' '+H,role:'img','aria-labelledby':'sky-title sky-description',id:'sky-svg',style:'background:#fff; font-family:Kalpurush,serif'});
  svg.append(svgElement('title',{id:'sky-title'},'বাংলা তারাচিত্র: '+s.date+' '+s.time+' UTC'+s.offset),
-  svgElement('desc',{id:'sky-description'},credit+'. North up, east left. Star data HYG and Stellarium Modern, CC BY-SA 4.0.'));
+  svgElement('desc',{id:'sky-description'},credit+'. North up, east left. Star data HYG and Stellarium Modern, CC BY-SA 4.0. Bangla type: Kalpurush, Tanbin Islam Siyam, SIL OFL.'));
  const def=svgElement('defs'), clip=svgElement('clipPath',{id:'sky-horizon'});
  clip.append(svgElement('circle',{cx:CX,cy:CY,r:R}));def.append(clip);svg.append(def);
  svg.append(svgElement('rect',{x:0,y:0,width:W,height:H,fill:paper}));
@@ -168,20 +173,20 @@ function draw(s,sky){
  for(const l of layout.leaders)svg.append(svgElement('line',{x1:fmt(l.a.x),y1:fmt(l.a.y),x2:fmt(l.b.x),y2:fmt(l.b.y),stroke:red,'stroke-width':.65,'stroke-opacity':.73,'data-leader':'1'}));
  function boxText(b,text,size,fill,abbr){
   svg.append(svgElement('rect',{x:fmt(b.x),y:fmt(b.y),width:fmt(b.w),height:fmt(b.h),rx:1,fill:paper,'fill-opacity':.94,'data-label-bg':'1'}));
-  svg.append(svgElement('text',{x:fmt(b.x+b.dx),y:fmt(b.y+b.dy),fill,'font-size':size,...(abbr?{'data-constellation':abbr}:{})},text));
+  svg.append(svgElement('text',{x:fmt(b.x+b.dx),y:fmt(b.y+b.dy),fill,'font-size':size,...(abbr?{'data-constellation':abbr}:{'data-star-label':'1'})},text));
  }
  for(const l of layout.figLabels)boxText(l.b,l.label,l.size,gray,l.abbr);
- for(const {s:p,b} of layout.starLabels)boxText(b,p.label,11.5,ink);
+ for(const {s:p,b} of layout.starLabels)boxText(b,p.label,STAR_SIZE,'#171717');
  const dirs=['উত্তর','উত্তর-পূর্ব','পূর্ব','দক্ষিণ-পূর্ব','দক্ষিণ','দক্ষিণ-পশ্চিম','পশ্চিম','উত্তর-পশ্চিম'];
- for(const [i,d] of dirs.entries()){
+ if(s.directions)for(const [i,d] of dirs.entries()){
   const a=i*Math.PI/4, r=R+19,x=CX-r*Math.sin(a),y=CY-r*Math.cos(a);
   const anchor=i===0||i===4?'middle':i>4?'start':'end';
-  svg.append(svgElement('text',{x:fmt(x),y:fmt(y+4),fill:ink,'text-anchor':anchor,'font-size':14},d));
+  svg.append(svgElement('text',{x:fmt(x),y:fmt(y+4),fill:ink,'text-anchor':anchor,'font-size':14,'data-direction':i},d));
  }
- const [yy,mm,dd]=s.date.split('-'), dhaka=Math.abs(s.lat-23.8103)<.00011&&Math.abs(s.lon-90.4125)<.00011;
+ const [yy,mm,dd]=s.date.split('-'), city=Object.values(cities).find(c=>Math.abs(s.lat-Number(c.lat))<.00011&&Math.abs(s.lon-Number(c.lon))<.00011);
  const t=(x,y,txt,size=13,anchor='start',fill=ink)=>svgElement('text',{x,y,'text-anchor':anchor,'font-size':size,fill},txt);
- svg.append(t(23,30,dhaka?'ঢাকার তারাচিত্র':'বাংলা তারাচিত্র',25),t(23,54,bangla(+dd)+' '+months[+mm-1]+' '+bangla(yy)+' · '+bangla(s.time)+' (UTC'+s.offset+')',13),
-  t(777,30,'φ '+s.lat.toFixed(4)+'° · λ '+s.lon.toFixed(4)+'°',12,'end'),t(777,50,'তারার মান ≤ '+bangla(s.mag),12,'end'));
+ svg.append(t(23,30,city?.title??'বাংলা তারাচিত্র',25),t(23,54,bangla(+dd)+' '+months[+mm-1]+' '+bangla(yy)+' · '+bangla(s.time)+' (UTC'+s.offset+')',13),
+  t(777,30,'φ: '+s.lat.toFixed(4)+'° · λ: '+s.lon.toFixed(4)+'°',12,'end'),t(777,50,'তারার আপাত মান ≤ '+bangla(s.mag),12,'end'));
  let ly=32;
  for(const [enabled,color,label] of [[s.equator,blue,'খ-বিষুবরেখা'],[s.ecliptic,ecl,'সৌরপথ']])if(enabled){
   svg.append(svgElement('line',{x1:395,x2:417,y1:ly-4,y2:ly-4,stroke:color,'stroke-width':1.5,'stroke-dasharray':print&&color===blue?'4 3':'none'}),t(424,ly,label,11));ly+=18;
@@ -210,7 +215,7 @@ function download(blob,ext,settings){
 }
 function serialize(svg){
  const clone=svg.cloneNode(true);
- const style=svgElement('style',{},'@font-face{font-family:ChartBN;src:url("'+embeddedFont+'") format("woff");font-weight:400;font-style:normal}');
+ const style=svgElement('style',{},'@font-face{font-family:Kalpurush;src:url("'+embeddedFont+'") format("truetype");font-weight:400;font-style:normal}');
  clone.querySelector('defs').prepend(style);
  return '<?xml version="1.0" encoding="UTF-8"?>\n'+new XMLSerializer().serializeToString(clone);
 }
@@ -239,7 +244,10 @@ function readFont(blob){return new Promise((resolve,reject)=>{const f=new FileRe
 form.addEventListener('submit',e=>{e.preventDefault();requestDraw();});
 form.addEventListener('input',()=>{$('share-url').hidden=true;requestDraw();});
 form.addEventListener('change',requestDraw);
-$('dhaka').addEventListener('click',()=>{$('lat').value='23.8103';$('lon').value='90.4125';$('offset').value='+06:00';requestDraw();});
+for(const [id,city] of Object.entries(cities))$(id).addEventListener('click',()=>{
+ $('lat').value=city.lat;$('lon').value=city.lon;$('offset').value='+06:00';
+ $('share-url').hidden=true;requestDraw();
+});
 $('now').addEventListener('click',()=>{try{momentInOffset();requestDraw();}catch(e){err.textContent=e.message;err.hidden=false;}});
 $('svg').addEventListener('click',()=>{if(last&&!busy){download(new Blob([serialize(last.svg)],{type:'image/svg+xml;charset=utf-8'}),'svg',last.s);announce('SVG ডাউনলোড প্রস্তুত।');}});
 $('png').addEventListener('click',png);
@@ -248,8 +256,8 @@ $('zoom').addEventListener('click',()=>{const active=chart.classList.toggle('zoo
 window.addEventListener('hashchange',()=>{for(const id of switches)$(id).checked=true;restore();requestDraw();});
 restore();
 try{
- const [catalog,font]=await Promise.all([fetch(new URL('./catalog.json?v=2',import.meta.url)),fetch(new URL('./noto-serif-bengali.woff',import.meta.url))]);
+ const [catalog,font]=await Promise.all([fetch(new URL('./catalog.json?v=2',import.meta.url)),fetch(new URL('./kalpurush.ttf',import.meta.url))]);
  if(!catalog.ok||!font.ok||!globalThis.Astronomy)throw Error('Missing data or engine');
- [data,embeddedFont]=await Promise.all([catalog.json(),font.blob().then(readFont),document.fonts.load('12px ChartBN')]);
+ [data,embeddedFont]=await Promise.all([catalog.json(),font.blob().then(readFont),document.fonts.load('12px Kalpurush')]);
  redraw();
 }catch(e){chart.setAttribute('aria-busy','false');chart.querySelector('.loading').textContent='তারার তথ্য লোড হয়নি। পাতা আবার খুলে চেষ্টা করুন।';console.error(e);}
