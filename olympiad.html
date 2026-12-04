@@ -8,6 +8,8 @@
 <link rel="icon" href="images/ori_website.png" type="image/x-icon">
 <link rel="stylesheet" href="assets/css/fontawesome-all.min.css">
 <style>
+@font-face{font-family:Kalpurush;src:url('assets/sky/kalpurush.ttf') format('truetype');font-display:swap;unicode-range:U+0980-09FF,U+200C-200D}
+:lang(bn){font-family:Kalpurush,system-ui,sans-serif}
 :root{
   color-scheme:dark;
   --bg:#101319;--panel:#191e27;--panel2:#151a23;--panel3:#111720;
@@ -20,7 +22,7 @@ body{margin:0;background:
 radial-gradient(circle at 18% 2%,rgba(86,132,211,.13),transparent 28rem),
 radial-gradient(circle at 90% 28%,rgba(91,211,187,.07),transparent 28rem),
 linear-gradient(180deg,#0b1017,#101319 36%,#0b1017);
-color:var(--text);font:15px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+color:var(--text);font:15px/1.65 Kalpurush,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.18;background-image:
 radial-gradient(circle at 12% 18%,#fff 0 1px,transparent 1.4px),
 radial-gradient(circle at 42% 78%,#fff 0 1px,transparent 1.4px),
@@ -110,7 +112,7 @@ img{display:block;max-width:100%}button,input{font:inherit}
 .project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .project-card{border:1px solid var(--border);border-radius:10px;overflow:hidden;background:#111923}
 .project-card img{width:100%;height:155px;object-fit:cover}.project-card div{padding:11px}.project-card p{margin:0;color:var(--muted);font-size:12px}
-.project-card.live-sky-project{grid-column:1/-1;display:grid;grid-template-columns:minmax(88px,150px) minmax(0,1fr);align-items:center;gap:4px 15px}
+.project-card.live-sky-project{display:grid;grid-template-columns:minmax(88px,150px) minmax(0,1fr);align-items:center;gap:4px 15px}
 .live-sky-project svg{display:block;width:100%;height:112px;background:#0a1625;color:#8cc8f3}
 .live-sky-project h3{margin:0 0 4px;font-size:17px}
 .live-sky-project .project-cta{display:inline-block;margin-top:6px;color:#9ed4f8;font-size:12px;font-weight:650}
@@ -188,7 +190,7 @@ img{display:block;max-width:100%}button,input{font:inherit}
       </article>
       <article class="resource book">
         <div class="kicker">Bengali astronomy book</div>
-        <h3>জ্যোতির্বিজ্ঞানের যতকিছু — অলিম্পিয়াড ও অন্যান্য</h3>
+        <h3 lang="bn">জ্যোতির্বিজ্ঞানের যতকিছু — অলিম্পিয়াড ও অন্যান্য</h3>
         <p>A Bengali astronomy book for Olympiad preparation and broader mathematical and physical astronomy learning.</p>
         <a class="cta" href="https://www.rokomari.com/book/471442/jyotirbigganer-jotokichu" target="_blank" rel="noopener">View the book on Rokomari ↗</a>
       </article>
@@ -238,7 +240,7 @@ img{display:block;max-width:100%}button,input{font:inherit}
       <p>A detailed Bengali guide on how to prepare, what to read, and how to perform better in Astronomy Olympiad problems.</p>
     </div>
     <div class="panel">
-      I've written a detailed blog on the Astronomy Olympiad preparation and how to read and perform better (in Bengali). The blog also contains a list of Books and notes. You can read the blog <a href="https://bdoaa.org/preparation/" target="_blank" rel="noopener"><strong>here ↗</strong></a>. You can also use the <a href="https://rajit13.github.io/astro-bangla-dict.html" target="_blank" rel="noopener"><strong>বাংলা জ্যোতির্বিজ্ঞান অভিধান ↗</strong></a> for Bengali astronomical terms and star names.
+      I've written a detailed blog on the Astronomy Olympiad preparation and how to read and perform better (in Bengali). The blog also contains a list of Books and notes. You can read the blog <a href="https://bdoaa.org/preparation/" target="_blank" rel="noopener"><strong>here ↗</strong></a>. You can also use the <a href="https://rajit13.github.io/astro-bangla-dict.html" target="_blank" rel="noopener"><strong lang="bn">বাংলা জ্যোতির্বিজ্ঞান অভিধান ↗</strong></a> for Bengali astronomical terms and star names.
     </div>
   </section>
 
@@ -246,7 +248,7 @@ img{display:block;max-width:100%}button,input{font:inherit}
     <div class="notes-feature">
       <div class="eyebrow">Highlighted resource library</div>
       <h3>Astronomy Notes for Olympiads</h3>
-      <p>Most of the notes are Olympiad-focused that I've written for Bangladesh team preparation for IOAA. I am also writing my own Astronomy textbook named <strong>জ্যোতির্বিজ্ঞানের যতকিছু — অলিম্পিয়াড ও অন্যান্য (All about Astronomy, Olympiad and Extra)</strong>. You can find the book on <a href="https://www.rokomari.com/book/471442/jyotirbigganer-jotokichu" target="_blank" rel="noopener">Rokomari</a>, and more information about the project on my <a href="https://rajit13.github.io/research.html#astrobook" target="_blank" rel="noopener">research page</a>.</p>
+      <p>Most of the notes are Olympiad-focused that I've written for Bangladesh team preparation for IOAA. I am also writing my own Astronomy textbook named <strong><span lang="bn">জ্যোতির্বিজ্ঞানের যতকিছু — অলিম্পিয়াড ও অন্যান্য</span> (All about Astronomy, Olympiad and Extra)</strong>. You can find the book on <a href="https://www.rokomari.com/book/471442/jyotirbigganer-jotokichu" target="_blank" rel="noopener">Rokomari</a>, and more information about the project on my <a href="https://rajit13.github.io/research.html#astrobook" target="_blank" rel="noopener">research page</a>.</p>
       <div class="notes-grid">
         <a class="note-link" href="website_docs/Astronomy_via_LaTeX.pdf" target="_blank" rel="noopener"><span>Astronomy Writing with LaTeX and LLMs <em class="new">2026 New!</em></span><i class="fas fa-external-link-alt"></i></a>
         <a class="note-link" href="website_docs/Analemma_Primer.pdf" target="_blank" rel="noopener"><span>Analemma Primer for IOAA <em class="new">2026 New!</em></span><i class="fas fa-external-link-alt"></i></a>
@@ -261,6 +263,27 @@ img{display:block;max-width:100%}button,input{font:inherit}
         <a class="ytbtn" href="https://www.youtube.com/@bdoaa" target="_blank" rel="noopener"><i class="fab fa-youtube"></i> BDOAA Channel</a>
       </div>
     </div>
+  </section>
+
+  <section class="section searchable" id="live-star-chart" aria-labelledby="live-star-chart-title">
+    <a class="project-card live-sky-project" href="bangla-sky-map.html">
+      <svg viewBox="0 0 136 112" aria-hidden="true" focusable="false">
+        <title>Crux · Southern Cross</title>
+        <circle cx="68" cy="56" r="42" fill="none" stroke="currentColor" opacity=".16"/>
+        <path d="M69.04 27.13L74.75 86.99 M48.35 52.89L89.07 43.49" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity=".8"/>
+        <g fill="#eff8ff">
+          <circle cx="89.07" cy="43.49" r="2.1" data-star="Delta Crucis"/>
+          <circle cx="74.75" cy="86.99" r="3.1" data-star="Acrux"/>
+          <circle cx="69.04" cy="27.13" r="2.7" data-star="Gacrux"/>
+          <circle cx="48.35" cy="52.89" r="2.9" data-star="Mimosa"/>
+        </g>
+      </svg>
+      <div>
+        <h3 id="live-star-chart-title">Bangla Live Star Map</h3>
+        <p>Generate a chart of the stars above your horizon for any location, date, and time. The map shows Bangla star and constellation names where available, and you can download it as a PNG or SVG.</p>
+        <span class="project-cta">Open Live Star Map <span aria-hidden="true">→</span></span>
+      </div>
+    </a>
   </section>
 
   <section class="section searchable" id="bdoaaa">
@@ -303,7 +326,7 @@ img{display:block;max-width:100%}button,input{font:inherit}
 
   <section class="section searchable" id="durbin">
     <div class="section-head">
-      <div><div class="eyebrow">Observation & outreach</div><h2><a href="https://durbin.cc/en/" target="_blank" rel="noopener">দূর বিশ্বের নাগরিক — Citizens of the Universe ↗</a></h2></div>
+      <div><div class="eyebrow">Observation & outreach</div><h2><a href="https://durbin.cc/en/" target="_blank" rel="noopener"><span lang="bn">দূর বিশ্বের নাগরিক</span> — Citizens of the Universe ↗</a></h2></div>
       <p>Observational campaigns, astrophotography, and public astronomy outreach across Bangladesh.</p>
     </div>
     <div class="panel split">
@@ -331,25 +354,6 @@ img{display:block;max-width:100%}button,input{font:inherit}
       <p>Related work and pages from across the portfolio.</p>
     </div>
     <div class="project-grid">
-      <a class="project-card live-sky-project" href="bangla-sky-map.html">
-        <svg viewBox="0 0 136 112" aria-hidden="true" focusable="false">
-          <g fill="none" stroke="currentColor" stroke-width="1">
-            <circle cx="68" cy="56" r="37"/>
-            <circle cx="68" cy="56" r="24" opacity=".35"/>
-            <circle cx="68" cy="56" r="12" opacity=".35"/>
-            <path d="M68 19v74M31 56h74" opacity=".25"/>
-            <path d="m49 45 14-9 16 8 9 16-11 15-18-9-10-21m14-9 14 39" opacity=".7"/>
-          </g>
-          <g fill="#eff8ff">
-            <circle cx="49" cy="45" r="2"/><circle cx="63" cy="36" r="2.4"/><circle cx="79" cy="44" r="1.7"/><circle cx="88" cy="60" r="2.2"/><circle cx="77" cy="75" r="2.5"/><circle cx="59" cy="66" r="1.8"/><circle cx="83" cy="29" r="1.3"/><circle cx="42" cy="60" r="1.4"/><circle cx="93" cy="72" r="1.3"/><circle cx="51" cy="77" r="1.2"/>
-          </g>
-        </svg>
-        <div>
-          <h3>Bangla Live Star Map</h3>
-          <p>Generate a chart of the stars above your horizon for any location, date, and time. The map shows Bangla star and constellation names where available, and you can download it as a PNG or SVG.</p>
-          <span class="project-cta">Open Live Star Map <span aria-hidden="true">→</span></span>
-        </div>
-      </a>
       <a class="project-card" href="https://rajit13.github.io/research.html#bdlensing"><img src="images/bdlensing.gif" alt="Lens Modeling"><div><p>Galaxy Lense Modeling.</p></div></a>
       <a class="project-card" href="https://bdoaa.org/about-us/" target="_blank" rel="noopener"><img src="images/working.jpg" alt="Working on Script Moderation of Olympiads"><div><p>Working on Script Moderation of Olympiads</p></div></a>
       <a class="project-card" href="#bdoaaa"><img src="images/oly2.jpg" alt="Bangladesh Team at IOAA 2023"><div><p>Bangladesh Team at IOAA 2023, Chorzow, Poland.</p></div></a>
