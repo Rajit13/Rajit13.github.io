@@ -213,7 +213,7 @@ function draw(s,sky){
    svgElement('circle',{cx:158,cy:779,r:2.7,fill:red,'data-legend':'regular'}),
    t(166,782,'অন্যান্য চিহ্নিত তারা',11,'start',gray));
  }
- svg.append(t(23,798,'HYG v4.1 · Stellarium Modern · CC BY-SA 4.0',11,'start',gray),t(23,815,'খ-মধ্য কেন্দ্রিক সমদূরত্ব প্রক্ষেপণ',11,'start',gray));
+ svg.append(t(23,798,'HYG v4.1 · Stellarium Modern · CC BY-SA 4.0',11,'start',gray));
  const author=svgElement('a',{href:dictionary,'aria-label':credit});
  author.append(svgElement('text',{x:777,y:808,'text-anchor':'end','font-size':14,'font-family':'Georgia, serif',fill:ink,id:'map-credit'},credit));svg.append(author);
  return {svg,labelCount:layout.starLabels.length};
