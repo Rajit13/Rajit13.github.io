@@ -2,7 +2,7 @@ import {buildSky,fromLocal,W,H,CX,CY,R} from './engine.js?v=2';
 
 const $=id=>document.getElementById(id);
 const form=$('controls'),chart=$('chart'),status=$('status'),err=$('form-error');
-const buttons=['png','svg','share','zoom'], switches=['lines','constnames','equator','ecliptic','grid','directions'];
+const buttons=['png','svg','share','zoom'], switches=['lines','constnames','starnames','equator','ecliptic','grid','directions'];
 const name='Fahim Rajit Hossain', credit='Map © '+name;
 const dictionary='https://rajit13.github.io/astro-bangla-dict.html#bn-star-names';
 const STAR_SIZE=8, CONST_SIZE=10.67;
@@ -87,7 +87,7 @@ function labelable(stars){
 }
 function arrange(stars,figures,settings){
  if(settings.mode==='practice')return {starLabels:[],figLabels:[],leaders:[]};
- const candidates=labelable(stars), occupied=[], placed=[], figLabels=[], leaders=[];
+ const candidates=settings.starnames?labelable(stars):[], occupied=[], placed=[], figLabels=[], leaders=[];
  const marks=candidates.flatMap(s=>s.members), bright=new Set(marks.map(s=>s.i));
  const crowd=s=>marks.filter(p=>p.i!==s.i&&Math.hypot(s.x-p.x,s.y-p.y)<27).length+Math.max(0,Math.hypot(s.x-CX,s.y-CY)-R+24)/9;
  const order=candidates.map(s=>({s,rank:crowd(s)})).sort((a,b)=>Number(b.s.required)-Number(a.s.required)||b.rank-a.rank||a.s.mag-b.s.mag);
@@ -223,7 +223,7 @@ function redraw(){
  try{
   const s=settings(),sky=buildSky(globalThis.Astronomy,data,s),{svg,labelCount}=draw(s,sky);
   chart.replaceChildren(svg);chart.setAttribute('aria-busy','false');err.hidden=true;
-  last={svg,s};$('mag-value').value=bangla(s.mag);$('constnames').disabled=s.mode==='practice';
+  last={svg,s};$('mag-value').value=bangla(s.mag);$('constnames').disabled=$('starnames').disabled=s.mode==='practice';
   setEnabled(!busy);announce(bangla(sky.stars.length)+'টি তারা'+(labelCount?' · '+bangla(labelCount)+'টি নাম বা চিহ্ন':'')+'।');
  }catch(e){
   err.textContent=e.message;err.hidden=false;chart.setAttribute('aria-busy','false');last=null;setEnabled(false);
