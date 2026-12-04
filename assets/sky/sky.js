@@ -274,7 +274,18 @@ $('now').addEventListener('click',()=>{try{momentInOffset();requestDraw();}catch
 $('svg').addEventListener('click',()=>{if(last&&!busy){download(new Blob([serialize(last.svg)],{type:'image/svg+xml;charset=utf-8'}),'svg',last.s);announce('SVG ডাউনলোড প্রস্তুত।');}});
 $('png').addEventListener('click',png);
 $('share').addEventListener('click',share);
-$('zoom').addEventListener('click',()=>{const active=chart.classList.toggle('zoomed');$('zoom').setAttribute('aria-pressed',active);$('zoom').textContent=active?'পুরো মানচিত্র দেখুন':'বড় করে দেখুন';});
+$('zoom').addEventListener('click',()=>{
+ const active=chart.classList.toggle('zoomed');
+ $('zoom').setAttribute('aria-pressed',active);
+ $('zoom').textContent=active?'পুরো মানচিত্র দেখুন':'বড় করে দেখুন';
+ if(active)chart.tabIndex=0;
+ else chart.removeAttribute('tabindex');
+ chart.scrollTo({
+  left:active?(chart.scrollWidth-chart.clientWidth)/2:0,
+  top:active?(chart.scrollHeight-chart.clientHeight)/2:0
+ });
+ announce(active?'মানচিত্র বড় হয়েছে। অন্য অংশ দেখতে মানচিত্রটি স্ক্রল করুন।':'পুরো মানচিত্র দেখানো হচ্ছে।');
+});
 window.addEventListener('hashchange',()=>{for(const id of switches)$(id).checked=true;restore();requestDraw();});
 restore();
 try{

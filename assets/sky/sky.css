@@ -39,7 +39,9 @@ button:disabled{opacity:.5;cursor:default}
 .error{color:#ffb8bd;margin:.65em 0 0}
 .chart-scroll{display:block;overflow:auto;background:#fff;border-radius:8px;min-height:140px;line-height:0}
 .chart-scroll svg{width:100%;height:auto;display:block}
-.chart-scroll.zoomed svg{min-width:780px}
+.chart-tools{margin-bottom:10px}
+.chart-scroll.zoomed{aspect-ratio:800/830}
+.chart-scroll.zoomed svg{width:200%;min-width:700px;max-width:none}
 .loading{color:#293749;line-height:1.5;padding:18px;margin:0}
 .actions{margin-top:12px}
 .status{min-height:1.25em;margin-top:8px}
@@ -47,6 +49,6 @@ footer{color:var(--muted);font-size:.86rem;margin:20px 0 32px}
 footer p{margin:5px 0}
 [hidden]{display:none!important}
 @media(max-width:760px){.workspace{grid-template-columns:minmax(0,1fr);gap:12px}.wrap{width:calc(100% - 24px)}.intro{padding:18px 0 13px}.panel,.chart-panel{padding:11px}}
-@media print{.mast,.intro,.panel,.actions,footer,.status,#share-url{display:none!important}.wrap{width:100%}.workspace{display:block}.chart-panel{padding:0;border:0}.chart-scroll{overflow:visible}.chart-scroll svg{min-width:0!important;width:100%;max-height:95vh}}
+@media print{.mast,.intro,.panel,.chart-tools,.actions,footer,.status,#share-url{display:none!important}.wrap{width:100%}.workspace{display:block}.chart-panel{padding:0;border:0}.chart-scroll{overflow:visible}.chart-scroll.zoomed{aspect-ratio:auto}.chart-scroll svg,.chart-scroll.zoomed svg{min-width:0;width:100%;max-height:95vh}}
 
 .workspace>section{min-width:0}

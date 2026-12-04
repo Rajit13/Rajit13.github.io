@@ -6,9 +6,9 @@
 <meta name="description" content="অক্ষাংশ, দ্রাঘিমাংশ, তারিখ ও সময় দিয়ে বাংলা তারাচিত্র তৈরি করুন। PNG বা SVG ডাউনলোড করুন।">
 <title>বাংলা তারাচিত্র তৈরি করুন · Fahim Rajit Hossain</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cpath fill=%27%2387cbe9%27 d=%27M12 0l2.8 9.2L24 12l-9.2 2.8L12 24l-2.8-9.2L0 12l9.2-2.8z%27/%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/sky/sky.css?v=3">
+<link rel="stylesheet" href="assets/sky/sky.css?v=4">
 <script defer src="assets/sky/astronomy.min.js"></script>
-<script type="module" src="assets/sky/sky.js?v=7"></script>
+<script type="module" src="assets/sky/sky.js?v=8"></script>
 </head>
 <body>
 <header class="mast">
@@ -54,12 +54,14 @@
   </form>
   <section aria-label="তারাচিত্র">
    <div class="chart-panel">
-    <div id="chart" class="chart-scroll" aria-busy="true"><p class="loading">তারার তথ্য লোড হচ্ছে…</p></div>
+    <div class="row chart-tools">
+     <button id="zoom" type="button" class="secondary" aria-pressed="false" aria-controls="chart" disabled>বড় করে দেখুন</button>
+    </div>
+    <div id="chart" class="chart-scroll" role="region" aria-label="আকাশের মানচিত্র" aria-busy="true"><p class="loading">তারার তথ্য লোড হচ্ছে…</p></div>
     <div class="row actions">
      <button id="png" type="button" disabled>PNG ডাউনলোড</button>
      <button id="svg" type="button" class="secondary" disabled>SVG ডাউনলোড</button>
      <button id="share" type="button" class="secondary" disabled>লিংক কপি করুন</button>
-     <button id="zoom" type="button" class="secondary" aria-pressed="false" disabled>বড় করে দেখুন</button>
     </div>
     <p id="status" class="status" role="status" aria-live="polite"></p>
     <input id="share-url" type="url" readonly aria-label="শেয়ার করার লিংক" hidden>
