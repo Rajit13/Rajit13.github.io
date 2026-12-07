@@ -8,7 +8,7 @@
 <title>Fahim Rajit Hossain Shwadhin · Astronomy Research & Education</title>
 <link rel="icon" href="images/ori_website.png" type="image/x-icon">
 <link rel="stylesheet" href="assets/css/fontawesome-all.min.css">
-<link rel="preload" as="image" href="images/Fahim.jpg" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" href="assets/home-v1/portrait-480.webp" imagesrcset="assets/home-v1/portrait-480.webp 480w, assets/home-v1/portrait-960.webp 960w" imagesizes="(max-width: 395px) calc(100vw - 36px), (max-width: 700px) 360px, 320px" fetchpriority="high">
 <style>
 :root{
   color-scheme:dark;
@@ -135,6 +135,11 @@ img{display:block;max-width:100%}button,input{font:inherit}
   .hero-role-static{display:inline;color:var(--green);font-size:.84em}
   .hero-role-live .hero-role-word::after{animation:none;display:none}
 }
+
+.graduate-opportunity{margin:0 0 24px;padding:13px 16px;border:1px solid #395449;border-left:3px solid var(--green);border-radius:9px;background:#14201f;color:#d7e1ee;font-size:.9rem;line-height:1.55}
+.graduate-opportunity p{margin:0}
+.graduate-opportunity strong{color:var(--text)}
+.graduate-opportunity strong:first-child{color:var(--green)}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -192,9 +197,13 @@ img{display:block;max-width:100%}button,input{font:inherit}
       </div>
     </div>
     <figure class="hero-photo">
-      <img src="images/Fahim.jpg" alt="Fahim Rajit Hossain Shwadhin" loading="eager" fetchpriority="high" decoding="async">
+      <img src="assets/home-v1/portrait-480.webp" srcset="assets/home-v1/portrait-480.webp 480w, assets/home-v1/portrait-960.webp 960w" sizes="(max-width: 395px) calc(100vw - 36px), (max-width: 700px) 360px, 320px" width="480" height="477" alt="Fahim Rajit Hossain Shwadhin" loading="eager" fetchpriority="high" decoding="async">
     </figure>
   </section>
+
+  <aside class="graduate-opportunity searchable" aria-label="Graduate opportunities">
+    <p><strong>Seeking graduate opportunities:</strong> I am actively hoping to pursue an <strong>M.Sc. or Ph.D. in Astronomy/Astrophysics</strong> and welcome contact from prospective supervisors or research groups whose work aligns with my background and interests.</p>
+  </aside>
 
   <span id="explore" aria-hidden="true"></span>
   <section class="section searchable" id="projects" aria-labelledby="projects-title">
@@ -203,12 +212,12 @@ img{display:block;max-width:100%}button,input{font:inherit}
     </div>
     <div class="projects featured-projects">
       <article class="project" id="bdlensing-home">
-        <div class="project-media"><img src="images/bdlensing.gif" alt="Strong gravitational lens modeling" loading="lazy" decoding="async"></div>
+        <div class="project-media"><img src="assets/home-v1/lensing.webp" width="800" height="421" alt="Strong gravitational lens modeling" loading="lazy" decoding="async"></div>
         <div class="project-body"><div class="kicker">Strong lensing · published</div><h3>Strong gravitational lensing</h3><p>My A&amp;A paper uses strong lensing to study how environment relates to the structure of massive elliptical galaxies.</p><div class="links"><a href="research.html#bdlensing">Research details →</a><a href="https://www.aanda.org/articles/aa/full_html/2025/07/aa53239-24/aa53239-24.html" target="_blank" rel="noopener">A&amp;A paper ↗</a></div></div>
       </article>
 
       <article class="project" id="cassum-home">
-        <div class="project-media contain"><img src="images/CASSUM.png" alt="CASSUM exoplanet atmosphere project" loading="lazy" decoding="async"></div>
+        <div class="project-media contain"><img src="assets/home-v1/cassum.webp" width="800" height="424" alt="CASSUM exoplanet atmosphere project" loading="lazy" decoding="async"></div>
         <div class="project-body"><div class="kicker">Exoplanet atmospheres</div><h3>Modeling exoplanet atmospheres</h3><p>I model how atmospheric composition changes what space telescopes can detect.</p><div class="links"><a href="research.html#cassum">Research details →</a><a href="http://cosmicorigins.space/cassum-vico24" target="_blank" rel="noopener">CASSUM ↗</a></div></div>
       </article>
 
@@ -234,12 +243,12 @@ img{display:block;max-width:100%}button,input{font:inherit}
     </div>
     <div class="projects more-projects">
       <article class="project" id="leaps-home">
-        <div class="project-media"><img src="images/leaps.jpg" alt="LEAPS exoplanet spectroscopy project" loading="lazy" decoding="async"></div>
+        <div class="project-media"><img src="assets/home-v1/leaps.webp" width="639" height="370" alt="LEAPS exoplanet spectroscopy project" loading="lazy" decoding="async"></div>
         <div class="project-body"><div class="kicker">High-resolution spectroscopy</div><h3>TiO and VO in WASP-76b</h3><p>My 2020 LEAPS summer research at Leiden University used high-resolution transmission spectroscopy to investigate atmospheric species in the hot Jupiter WASP-76b.</p><div class="links"><a href="research.html#leaps">Research details →</a><a href="http://leaps.strw.leidenuniv.nl/" target="_blank" rel="noopener">LEAPS ↗</a></div></div>
       </article>
 
       <article class="project" id="astrobook-home">
-        <div class="project-media"><img src="images/Book_image.jpg" alt="Bengali astronomy textbook" loading="lazy" decoding="async"></div>
+        <div class="project-media"><img src="assets/home-v1/book.webp" width="639" height="622" alt="Bengali astronomy textbook" loading="lazy" decoding="async"></div>
         <div class="project-body"><div class="kicker">Book · Bengali astronomy</div><h3>জ্যোতির্বিজ্ঞানের যতকিছু — অলিম্পিয়াড ও অন্যান্য</h3><p>A Bengali astronomy textbook developed for Olympiad preparation and broader mathematical and physical astronomy learning.</p><div class="links"><a href="research.html#books">Project details →</a><a href="https://www.rokomari.com/book/471442/jyotirbigganer-jotokichu" target="_blank" rel="noopener">Rokomari ↗</a></div></div>
       </article>
     </div>
@@ -257,7 +266,7 @@ img{display:block;max-width:100%}button,input{font:inherit}
           <a class="btn" href="https://github.com/Rajit13/Star-Maps-101-and-Practices" target="_blank" rel="noopener">GitHub ↗</a>
         </div>
       </div>
-      <div class="resource-art"><img src="images/me_telescope.jpg" alt="Observational astronomy with a telescope" loading="lazy" decoding="async"></div>
+      <div class="resource-art"><img src="assets/home-v1/telescope.webp" width="800" height="1067" alt="Observational astronomy with a telescope" loading="lazy" decoding="async"></div>
     </div>
   </section>
 
