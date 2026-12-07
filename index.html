@@ -75,6 +75,7 @@ img{display:block;max-width:100%}button,input{font:inherit}
 .projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .project{display:grid;grid-template-columns:190px minmax(0,1fr);min-height:210px;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:#111923}
 .project-media{background:#0b1119;overflow:hidden}.project-media img{width:100%;height:100%;object-fit:cover;transition:.2s ease}.project-media.contain img{object-fit:contain;padding:15px}.project:hover .project-media img{transform:scale(1.025)}
+.project-media .project-crux{display:block;width:100%;height:100%;color:var(--blue);background:radial-gradient(ellipse,#142b40,#0b1119)}
 .project-body{padding:18px}.project-body .kicker{font-size:10px;color:var(--green);letter-spacing:.1em;text-transform:uppercase;font-weight:800}.project-body h3{font-size:1.22rem;line-height:1.24;margin:5px 0 7px}.project-body p{color:#bbc7d6;font-size:12.5px;margin:0 0 12px}.project-body .links{display:flex;gap:7px;flex-wrap:wrap}.project-body .links a{font-size:11px;padding:5px 8px;border:1px solid #3f4d60;border-radius:6px;background:#182231;text-decoration:none}.project-body .links a:hover{background:#d9e9ff;color:#101319}
 .featured-resource{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;padding:24px;border:1px solid #405a76;border-left:4px solid var(--green);border-radius:12px;background:linear-gradient(145deg,#14202e,#0f1720)}
 .featured-resource h3{font-size:1.8rem;margin:5px 0 8px}.featured-resource p{color:#c2cddd;margin:0 0 12px}.resource-links{display:flex;gap:8px;flex-wrap:wrap}
@@ -194,6 +195,26 @@ img{display:block;max-width:100%}button,input{font:inherit}
       <article class="project" id="starcharts-home">
         <div class="project-media"><img src="images/me_telescope.jpg" alt="Observational astronomy and telescope work for Star Charts 101" loading="lazy" decoding="async"></div>
         <div class="project-body"><div class="kicker">Open astronomy education</div><h3>Star Charts 101 and Practices</h3><p>An open observational-astronomy book for star-chart reading and Olympiad preparation, now paired with an interactive Book Reading Guide and Knowledge Graph.</p><div class="links"><a href="starcharts101/">Interactive webpage →</a><a href="https://github.com/Rajit13/Star-Maps-101-and-Practices" target="_blank" rel="noopener">Repository ↗</a></div></div>
+      </article>
+
+      <article class="project" id="bangla-astronomy-home">
+        <div class="project-media"><svg class="project-crux" viewBox="0 0 136 112" aria-hidden="true" focusable="false">
+        <title>Crux · Southern Cross</title>
+        <circle cx="68" cy="56" r="42" fill="none" stroke="currentColor" opacity=".16"/>
+        <path d="M69.04 27.13L74.75 86.99 M48.35 52.89L89.07 43.49" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity=".8"/>
+        <g fill="#eff8ff">
+          <circle cx="89.07" cy="43.49" r="2.1" data-star="Delta Crucis"/>
+          <circle cx="74.75" cy="86.99" r="3.1" data-star="Acrux"/>
+          <circle cx="69.04" cy="27.13" r="2.7" data-star="Gacrux"/>
+          <circle cx="48.35" cy="52.89" r="2.9" data-star="Mimosa"/>
+        </g>
+      </svg></div>
+        <div class="project-body">
+          <div class="kicker">Open astronomy education · Bangla</div>
+          <h3>Bangla Live Star Map &amp; Astronomy Dictionary</h3>
+          <p>Create a star chart for your location, date, and time, then download it as a PNG or SVG. The companion dictionary brings together Bangla astronomy terms, star and constellation names, and monthly sky maps.</p>
+          <div class="links"><a href="bangla-sky-map.html">Create a star chart →</a><a href="astro-bangla-dict.html">Explore the dictionary →</a></div>
+        </div>
       </article>
 
       <article class="project" id="astrobook-home">
