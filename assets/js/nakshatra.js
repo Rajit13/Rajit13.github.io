@@ -9,7 +9,7 @@ const raw=[
 "ভরণী||তিনটি তারা মিলে একটি ত্রিভুজাকার নক্ষত্রসমষ্টি।||মেষ / Aries||35 Ari, 39 Ari, 41 Ari||Al-Botein (Al-Butayn)||البطين||আরবি ‘বাতন’ অর্থ উদর বা পেট। মেষের পেটের কাছে কয়েকটি ছোট তারা।",
 "কৃত্তিকা||ছয়টি তারা মিলে অগ্নিশিখার মতো বিন্যাস; এর Pleiades একটি মুক্ত তারা স্তবক।||বৃষ / Taurus||তারা স্তবক Pleiades (M45); দেবসেনা / Alcyone (\\(\\eta\\) Tau)||Al-Thuraiya (Al-Thurayyā)||الثريا||গ্রন্থকার ‘থারওয়া’ শব্দের অর্থ করেছেন প্রচুর বা প্রাচুর্যপূর্ণ। এটি Pleiades (কৃত্তিকা তারা স্তবক)।",
 "রোহিণী||পাঁচটি তারা নিয়ে গরুর গাড়ি বা চাকার মতো একটি আকৃতি কল্পনা করা হয়েছে।||বৃষ / Taurus||রোহিণী / Aldebaran (\\(\\alpha\\) Tau)||Al-Debasan (Al-Dabarān)||الدبران||প্রকৃত অর্থে Hyades তারা স্তবক; সাধারণভাবে বৃষের মাথার উজ্জ্বল Aldebaran (\\(\\alpha\\) Tau)। আরবি নাম ‘Ain al-Thawr’, অর্থ বৃষের চোখ।",
-"মৃগশিরা||তিনটি তারার বিন্যাসকে হরিণের মাথার সঙ্গে তুলনা করা হয়েছে।||কালপুরুষ / Orion||Meissa (\\(\\lambda\\) Ori), \\(\\phi\\) Ori||Al-Hekah (Al-Haqʿa)||الهقعة||Orion (কালপুরুষ) তারামণ্ডলীর মাথার তিনটি তারা।",
+"মৃগশিরা||তিনটি তারার বিন্যাসকে হরিণের মাথার সঙ্গে তুলনা করা হয়েছে।||কালপুরুষ / Orion||Meissa (\\(\\lambda\\) Ori), \\(\\phi_1\\) Ori ও \\(\\phi_2\\) Ori||Al-Hekah (Al-Haqʿa)||الهقعة||Orion (কালপুরুষ) তারামণ্ডলীর মাথার তিনটি তারা।",
 "আর্দ্রা||একটি উজ্জ্বল লালচে তারা দিয়ে নক্ষত্রটি চিহ্নিত; আধুনিক নাম Betelgeuse (\\(\\alpha\\) Ori)।||কালপুরুষ / Orion||আর্দ্রা / Betelgeuse (\\(\\alpha\\) Ori)||Al-Henah (Al-Hanʿa)||الهنعة||মিথুন তারামণ্ডলীর দুই পায়ের মাঝামাঝি দুটি তারা; ভারতীয় আর্দ্রার Betelgeuse (\\(\\alpha\\) Ori) নয়।",
 "পুনর্বসু||চারটি তারার বিন্যাসে ঘর এবং তার মধ্যে ছোট একটি কুটিরের আকৃতি কল্পনা করা হয়েছে।||মিথুন / Gemini||বিষ্ণুতারা — Castor (\\(\\alpha\\) Gem), সোমতারা — Pollux (\\(\\beta\\) Gem)||Al-Dira (Al-Dhirāʿ)||الذراع||মিথুনের দুই যমজের মাথার দুটি উজ্জ্বল তারা—বিষ্ণুতারা — Castor (\\(\\alpha\\) Gem) ও সোমতারা — Pollux (\\(\\beta\\) Gem)।",
 "পুষ্যা||ছয়টি তারায় গঠিত, তীরের মতো আকৃতির নক্ষত্রসমষ্টি।||কর্কট / Cancer||Asellus Borealis (\\(\\gamma\\) Cnc), Asellus Australis (\\(\\delta\\) Cnc), \\(\\theta\\) Cnc||Al-Nethra (Al-Nathra)||النثرة||সিংহের মুখের অংশ হিসেবে বর্ণিত; এটি আরবি চন্দ্রমঞ্জিলের প্রাচীন প্রতীকী পরিচয়।",
@@ -29,12 +29,18 @@ const raw=[
 "অভিজিৎ (অতিরিক্ত)||তিনটি তারার বিন্যাস নিয়ে প্রাচীন বর্ণনা; এটি প্রচলিত ২৭টির বাইরে অতিরিক্ত নক্ষত্র।||বীণা / Lyra||অভিজিৎ / Vega (\\(\\alpha\\) Lyr)||Al-Dabih (Saʿd al-Dhābiḥ)||سعد الذابح||মকর তারামণ্ডলীর চারটি তারা; ভারতীয় অভিজিতের Vega (\\(\\alpha\\) Lyr) তারার সঙ্গে একই নয়।",
 "শ্রবণা||তিনটি তারার বিন্যাসে তিনটি পদচিহ্ন বা পদতলের প্রতীক কল্পনা করা হয়েছে।||ঈগল / Aquila||শ্রবণা / Altair (\\(\\alpha\\) Aql), \\(\\beta\\), \\(\\gamma\\) Aql||Sad-Al-Bula (Saʿd Bulaʿ)||سعد بلع||উলুঘ বেগের কুম্ভ তারামণ্ডলীর তালিকায় ষষ্ঠ তারা। গ্রন্থকারের অনুমান, Bayer-এর \\(\\gamma\\) চিহ্নিত তারা হতে পারে।",
 "ধনিষ্ঠা||পাঁচটি তারা মিলে মৃদঙ্গের মতো আকৃতি।||ডেলফিনাস / Delphinus||Sualocin (\\(\\alpha\\) Del), Rotanev (\\(\\beta\\) Del), \\(\\gamma\\), \\(\\delta\\) Del||Al-Sund (Saʿd al-Suʿūd)||سعد السعود||কুম্ভ তারামণ্ডলীর দুটি তারা; গ্রন্থে Bayer-এর \\(\\rho\\) এবং \\(\\xi\\) চিহ্নের উল্লেখ।",
-"শতভিষা||প্রতীকী বর্ণনায় একশো তারার বৃত্তাকার সমষ্টি; এটি আধুনিক তারা গণনা নয়।||কুম্ভ / Aquarius||Sadachbia (\\(\\gamma\\) Aqr)||Al-Achbiya (Saʿd al-Akhbiya)||سعد الأخبية||কুম্ভ তারামণ্ডলীর আরও চারটি তারা; মূল বর্ণনায় Bayer-এর \\(\\gamma\\), \\(\\xi\\), \\(\\eta\\) ও \\(\\theta\\) চিহ্নের উল্লেখ আছে। আধুনিক তালিকার শনাক্তকরণ আলাদা হতে পারে।",
+"শতভিষা||প্রতীকী বর্ণনায় একশো তারার বৃত্তাকার সমষ্টি; এটি আধুনিক তারা গণনা নয়।||কুম্ভ / Aquarius||\\(\\lambda\\) Aquarii (যোগতারা)||Al-Achbiya (Saʿd al-Akhbiya)||سعد الأخبية||কুম্ভ তারামণ্ডলীর আরও চারটি তারা; মূল বর্ণনায় Bayer-এর \\(\\gamma\\), \\(\\xi\\), \\(\\eta\\) ও \\(\\theta\\) চিহ্নের উল্লেখ আছে। আধুনিক তালিকার শনাক্তকরণ আলাদা হতে পারে।",
 "পূর্বভাদ্রপদ||দুটি তারায় গঠিত; খাটের ওপর বিছানার মতো আকৃতি।||পক্ষীরাজ / Pegasus||Markab (\\(\\alpha\\) Peg), Scheat (\\(\\beta\\) Peg)||Al-Phergh—Al-Mukaddem (Al-Fargh al-Muqaddam)||الفرغ المقدم||Pegasus তারামণ্ডলীর দুটি উজ্জ্বল তারা। উত্তরের তারাটিকে পক্ষীরাজের কাঁধ বলা হয়েছে; Bayer-এর \\(\\alpha\\) ও \\(\\beta\\) চিহ্নিত তারা।",
 "উত্তরভাদ্রপদ||দুটি তারার বিন্যাসকে প্রাচীন গ্রন্থে মৎস্যাকৃতির সঙ্গে তুলনা করা হয়েছে।||পক্ষীরাজ ও অ্যানড্রোমিডা / Pegasus & Andromeda||Algenib (\\(\\gamma\\) Peg), Alpheratz (\\(\\alpha\\) And)||Al-Phergh—Al-Muacher (Al-Fargh al-Muʾakhkhar)||الفرغ المؤخر||আগের আল-ফার্গের পরের দুটি দূরবর্তী উজ্জ্বল তারা। একটি Andromeda-র মাথায়, অপরটি Pegasus-এর ডানার প্রান্তে (Bayer-এর \\(\\gamma\\))।",
 "রেবতী||বত্রিশটি তারা মিলে মাদলের মতো বিন্যাস—এমনই ঐতিহ্যিক বর্ণনা দেওয়া হয়েছে।||মীন / Pisces||Revati (\\(\\zeta\\) Psc)||Al-Risha (Al-Rishāʾ)||الرشاء||‘দড়ি’ বা মাছ দুটিকে যুক্ত করা বন্ধন। আল-ফারগানি ‘Batu al-Hut’ (‘মাছের পেট’) নামও উল্লেখ করেছেন; তাঁর মতে এতে উত্তর দিকের মাছের তারাগুলো বোঝায়।"
 ].join("\n");
 
+// Historical nakshatra aliases, not alternative names for individual stars.
+const historicalAliases={
+ "রোহিণী":"ব্রাহ্মী", "মৃগশিরা":"মৃগশীর্ষ · আগ্রহায়ণী", "পুষ্যা":"তিষ্যা",
+ "স্বাতী":"নিষ্ট্যা", "বিশাখা":"রাধা", "শ্রবণা":"শ্রোণ", "ধনিষ্ঠা":"শ্রবিষ্ঠা",
+ "শতভিষা":"শতভিষক্", "পূর্বভাদ্রপদ":"পূর্বপ্রোষ্ঠপদ", "উত্তরভাদ্রপদ":"উত্তরপ্রোষ্ঠপদ"
+};
 const rows=raw.split("\n").map(line=>line.split("||"));
 if(rows.length!==28||rows.some(r=>r.length!==7)){console.error("Nakshatra data alignment error");return;}
 const root=document.getElementById("nakshatra-table-root");
@@ -85,8 +91,9 @@ tbody.innerHTML=rows.map((r,i)=>{
  const bnDigits=value=>String(value).replace(/[0-9]/g,d=>"০১২৩৪৫৬৭৮৯"[Number(d)]);
  const n=i===21?"২১ক":bnDigits(i<21?i+1:i);
  const special=i===21;
- return '<tr'+(special?' class="nak-extra" data-abhijit="1"':'')+' data-query="'+esc(r.join(" ").toLocaleLowerCase())+'">'+
- '<td class="nak-first">'+esc(n)+'. '+esc(r[0])+(special?'<small>২৭-এর অতিরিক্ত</small>':'')+'</td>'+
+ const aliases=historicalAliases[r[0]]||"";
+ return '<tr'+(special?' class="nak-extra" data-abhijit="1"':'')+' data-query="'+esc([...r,aliases].join(" ").normalize("NFC").toLocaleLowerCase())+'">'+
+ '<td class="nak-first">'+esc(n)+'. '+esc(r[0])+(special?'<small>২৭-এর অতিরিক্ত</small>':'')+(aliases?'<small>ঐতিহাসিক নাম: '+esc(aliases)+'</small>':'')+'</td>'+
  '<td>'+esc(r[1])+'</td><td>'+esc(r[2])+'</td><td>'+esc(r[3])+'</td>'+
  '<td><span class="nak-latin">'+esc(r[4])+'</span><span class="nak-arabic" lang="ar" dir="rtl">'+esc(r[5])+'</span></td>'+
  '<td>'+esc(r[6])+(special?'<div class="nak-mismatch">একই তারা নয়; কেবল ক্রমগত মিল</div>':'')+'</td></tr>';
@@ -95,7 +102,7 @@ const search=root.querySelector("#nak-search");
 const toggle=root.querySelector("#nak-show-abhijit");
 const count=root.querySelector("#nak-result-count");
 function filter(){
- const q=search.value.trim().toLocaleLowerCase();
+ const q=search.value.trim().normalize("NFC").toLocaleLowerCase();
  let shown=0;
  [...tbody.rows].forEach(row=>{
    const hide=(row.dataset.abhijit==="1"&&!toggle.checked)|| (!!q&&!row.dataset.query.includes(q));
