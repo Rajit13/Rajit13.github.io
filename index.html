@@ -117,6 +117,7 @@ img{display:block;max-width:100%}button,input{font:inherit}
 .hero-role{display:flex;align-items:center;gap:.42em;min-height:1.35em;margin:0 0 12px;color:#c7d2e2;font:600 clamp(1.32rem,3.15vw,2.23rem)/1.2 "Cormorant Garamond",Georgia,"Times New Roman",serif}
 .hero-role-line{min-width:0;flex:1 1 auto}
 @media(prefers-reduced-motion:no-preference){.hero-role{max-width:13.3em}}
+@media(prefers-reduced-motion:no-preference) and (max-width:400px){.hero-role{max-width:none;font-size:1.2rem}}
 .hero-role-word{color:var(--green)}
 .hero-role-live[data-running="true"] .hero-role-word::after{content:"";display:inline-block;height:.85em;margin-left:.09em;border-right:.06em solid var(--green);vertical-align:-.08em;animation:hero-caret 1s step-end infinite}
 @keyframes hero-caret{50%{opacity:0}}
