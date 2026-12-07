@@ -54,6 +54,12 @@ a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}butto
 .hero h1{font-size:clamp(2.35rem,4.6vw,3.8rem);line-height:1.06;letter-spacing:-.04em;margin:7px 0 12px}
 .hero .lead{font-size:clamp(1.08rem,1.8vw,1.28rem);color:#d5dfec;max-width:840px;margin:0 0 12px}
 .hero p{color:#bdc8d8;max-width:900px;margin:0 0 14px}
+.travel-totals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:440px;margin:16px 0 7px;padding:0}
+.travel-total{display:flex;flex-direction:column;padding:10px 13px 11px;border:1px solid var(--border);border-radius:10px;background:var(--panel3);min-width:0}
+.travel-total dt{order:1;color:var(--text);font-size:.81rem;font-weight:650;line-height:1.35}
+.travel-total dd{margin:0;color:var(--green);font-size:clamp(1.9rem,5vw,2.5rem);font-weight:760;line-height:1.1;font-variant-numeric:tabular-nums}
+.travel-total .regions{order:2;margin-top:3px;color:var(--muted);font-size:.72rem;font-weight:400;line-height:1.35}
+.hero .travel-totals-note{margin:0 0 14px;color:var(--muted);font-size:.75rem}
 .notice{display:inline-flex;align-items:center;gap:8px;padding:9px 11px;border:1px solid #435268;border-radius:8px;background:#151e2a;color:#c8d3e1;font-size:12px}
 .notice i{color:var(--amber)}
 .hero-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:17px}
@@ -179,6 +185,11 @@ a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}butto
       <div class="eyebrow">Academic journeys and personal tours</div>
       <h1>Travel</h1>
       <p class="lead">International travel connected to astronomy research, Olympiads, education programs, workshops, scientific training, and a small separate record of personal tours.</p>
+      <dl class="travel-totals" aria-label="Travel totals">
+        <div class="travel-total"><dt>Countries &amp; territories visited</dt><dd id="visited-destinations">13</dd></div>
+        <div class="travel-total"><dt>Continents visited</dt><dd id="visited-continents">3</dd><dd class="regions" id="visited-region-names">Asia · Europe · South America</dd></div>
+      </dl>
+      <p class="travel-totals-note">Work and personal trips. Online events and cancelled trips are not counted.</p>
       <p>The <strong>work and academic timeline</strong> remains distinct from personal travel. Bhutan (2019) and Singapore (November 2026) are listed separately below and are not counted as professional travel.</p>
       <div class="notice"><i class="fas fa-info-circle"></i><span>Entries marked as invited/online record programs for which I was selected but could not complete the physical trip: LEAPS 2020 due to COVID-19 and the Sharjah IAU workshop in January 2025 due to visa restrictions.</span></div>
       <div class="hero-actions"><a class="btn" href="research.html">Research projects</a><a class="btn" href="olympiad.html">Olympiad work</a><a class="btn" href="about.html">Background</a></div>
@@ -370,29 +381,37 @@ a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}butto
     blocks.forEach(block=>block.classList.toggle('hidden-by-search',!!q&&!block.innerText.toLowerCase().includes(q)));
   });
 
-  const svg=d3.select('#travel-world-map');
+  const pins=[
+    {name:'India',continent:'Asia',lat:22.97,lon:78.66,href:'#work-india',label:'India · 2016, 2025',kind:'work'},
+    {name:'France',continent:'Europe',lat:46.23,lon:2.21,href:'#work-france',label:'France · 2017',kind:'work'},
+    {name:'China',continent:'Asia',lat:35.86,lon:104.20,href:'#work-china',label:'China · 2018',kind:'work'},
+    {name:'Hungary',continent:'Europe',lat:47.16,lon:19.50,href:'#work-hungary',label:'Hungary · 2019',kind:'work'},
+    {name:'Georgia',continent:'Asia',lat:42.315,lon:43.36,href:'#work-georgia',label:'Georgia · 2022',kind:'work'},
+    {name:'Poland',continent:'Europe',lat:51.92,lon:19.15,href:'#work-poland',label:'Poland · 2023',kind:'work'},
+    {name:'Sweden',continent:'Europe',lat:60.13,lon:18.64,href:'#work-sweden',label:'Sweden · 2024',kind:'work'},
+    {name:'Brazil',continent:'South America',lat:-14.24,lon:-51.93,href:'#work-brazil',label:'Brazil · 2024',kind:'work'},
+    {name:'Nepal',continent:'Asia',lat:28.39,lon:84.12,href:'#work-nepal',label:'Nepal · 2024',kind:'work'},
+    {name:'Taiwan',continent:'Asia',lat:23.70,lon:120.96,href:'#work-taiwan',label:'Taiwan · 2025',kind:'work'},
+    {name:'Vietnam',continent:'Asia',lat:14.06,lon:108.28,href:'#work-vietnam',label:'Vietnam · 2026',kind:'work'},
+    {name:'Bhutan',continent:'Asia',lat:27.51,lon:90.43,href:'#personal-bhutan',label:'Bhutan · 2019 · personal',kind:'personal'},
+    {name:'Singapore',continent:'Asia',lat:1.3521,lon:103.8198,href:'#personal-singapore',label:'Singapore · Nov 2026 · personal',kind:'personal'}
+  ];
+  // Derive the summary from the physical travel pins, not remote timeline entries.
+  const regions=[...new Set(pins.map(p=>p.continent))].sort();
+  document.getElementById('visited-destinations').textContent=new Set(pins.map(p=>p.name)).size;
+  document.getElementById('visited-continents').textContent=regions.length;
+  document.getElementById('visited-region-names').textContent=regions.join(' · ');
+
   const loading=document.getElementById('map-loading');
+  if(!window.d3){
+    loading.textContent='The interactive map could not load. The travel timeline is still available below.';
+    return;
+  }
+  const svg=d3.select('#travel-world-map');
   const W=1200,H=700;
   const geoUrl='https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries_bdg.geojson';
-
-  const workNames=new Set(['India','France','China','Hungary','Georgia','Poland','Sweden','Brazil','Nepal','Taiwan','Vietnam']);
-  const personalNames=new Set(['Bhutan','Singapore']);
-
-  const pins=[
-    {name:'India',lat:22.97,lon:78.66,href:'#work-india',label:'India · 2016, 2025',kind:'work'},
-    {name:'France',lat:46.23,lon:2.21,href:'#work-france',label:'France · 2017',kind:'work'},
-    {name:'China',lat:35.86,lon:104.20,href:'#work-china',label:'China · 2018',kind:'work'},
-    {name:'Hungary',lat:47.16,lon:19.50,href:'#work-hungary',label:'Hungary · 2019',kind:'work'},
-    {name:'Georgia',lat:42.315,lon:43.36,href:'#work-georgia',label:'Georgia · 2022',kind:'work'},
-    {name:'Poland',lat:51.92,lon:19.15,href:'#work-poland',label:'Poland · 2023',kind:'work'},
-    {name:'Sweden',lat:60.13,lon:18.64,href:'#work-sweden',label:'Sweden · 2024',kind:'work'},
-    {name:'Brazil',lat:-14.24,lon:-51.93,href:'#work-brazil',label:'Brazil · 2024',kind:'work'},
-    {name:'Nepal',lat:28.39,lon:84.12,href:'#work-nepal',label:'Nepal · 2024',kind:'work'},
-    {name:'Taiwan',lat:23.70,lon:120.96,href:'#work-taiwan',label:'Taiwan · 2025',kind:'work'},
-    {name:'Vietnam',lat:14.06,lon:108.28,href:'#work-vietnam',label:'Vietnam · 2026',kind:'work'},
-    {name:'Bhutan',lat:27.51,lon:90.43,href:'#personal-bhutan',label:'Bhutan · 2019 · personal',kind:'personal'},
-    {name:'Singapore',lat:1.3521,lon:103.8198,href:'#personal-singapore',label:'Singapore · Nov 2026 · personal',kind:'personal'}
-  ];
+  const workNames=new Set(pins.filter(p=>p.kind==='work').map(p=>p.name));
+  const personalNames=new Set(pins.filter(p=>p.kind==='personal').map(p=>p.name));
 
   function countryName(d){
     const p=d.properties||{};
