@@ -10,6 +10,8 @@
 <link rel="stylesheet" href="assets/css/fontawesome-all.min.css">
 <link rel="preload" as="image" type="image/webp" href="assets/home-v1/portrait-480.webp" imagesrcset="assets/home-v1/portrait-480.webp 480w, assets/home-v1/portrait-960.webp 960w" imagesizes="(max-width: 395px) calc(100vw - 36px), (max-width: 700px) 360px, 320px" fetchpriority="high">
 <style>
+@font-face{font-family:Kalpurush;src:url('assets/sky/kalpurush.ttf') format('truetype');font-style:normal;font-weight:100 900;font-display:swap;unicode-range:U+0980-09FF,U+200C-200D}
+
 :root{
   color-scheme:dark;
   --bg:#101319;--panel:#191e27;--panel2:#151a23;--panel3:#111720;
@@ -22,7 +24,7 @@ body{margin:0;background:
 radial-gradient(circle at 18% 2%,rgba(86,132,211,.13),transparent 28rem),
 radial-gradient(circle at 90% 28%,rgba(91,211,187,.07),transparent 28rem),
 linear-gradient(180deg,#0b1017,#101319 36%,#0b1017);
-color:var(--text);font:15px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+color:var(--text);font:15px/1.65 Kalpurush,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.18;background-image:
 radial-gradient(circle at 12% 18%,#fff 0 1px,transparent 1.4px),
 radial-gradient(circle at 42% 78%,#fff 0 1px,transparent 1.4px),
@@ -141,6 +143,17 @@ img{display:block;max-width:100%}button,input{font:inherit}
 .graduate-opportunity p+p{margin-top:.35em}
 .graduate-opportunity strong{color:var(--text)}
 .graduate-opportunity strong:first-child{color:var(--green)}
+
+:lang(bn){font-family:Kalpurush,sans-serif;letter-spacing:normal}
+.education-entry{padding:22px;border:1px solid var(--border);border-left:3px solid var(--green);border-radius:11px;background:#121a25;margin-bottom:14px}
+.education-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.education-heading h3{font-size:1.2rem;margin:0}
+.education-date{color:var(--green);white-space:nowrap;font-size:.9rem}
+.education-entry p{color:#bdc8d7;font-size:.9rem;margin:10px 0}
+.education-entry .education-institution{color:#edf2fa}
+.education-entry summary{cursor:pointer;color:var(--blue);font-size:.9rem}
+.background-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:700px){.background-grid{grid-template-columns:1fr}.education-entry{padding:17px}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -251,8 +264,26 @@ img{display:block;max-width:100%}button,input{font:inherit}
 
       <article class="project" id="astrobook-home">
         <div class="project-media"><img src="assets/home-v1/book.webp" width="639" height="622" alt="Bengali astronomy textbook" loading="lazy" decoding="async"></div>
-        <div class="project-body"><div class="kicker">Book · Bengali astronomy</div><h3>জ্যোতির্বিজ্ঞানের যতকিছু — অলিম্পিয়াড ও অন্যান্য</h3><p>A Bengali astronomy textbook developed for Olympiad preparation and broader mathematical and physical astronomy learning.</p><div class="links"><a href="research.html#books">Project details →</a><a href="https://www.rokomari.com/book/471442/jyotirbigganer-jotokichu" target="_blank" rel="noopener">Rokomari ↗</a></div></div>
+        <div class="project-body"><div class="kicker">Book · Bengali astronomy</div><h3 lang="bn">জ্যোতির্বিজ্ঞানের যতকিছু — অলিম্পিয়াড ও অন্যান্য</h3><p>A Bengali astronomy textbook developed for Olympiad preparation and broader mathematical and physical astronomy learning.</p><div class="links"><a href="research.html#books">Project details →</a><a href="https://www.rokomari.com/book/471442/jyotirbigganer-jotokichu" target="_blank" rel="noopener">Rokomari ↗</a></div></div>
       </article>
+    </div>
+  </section>
+
+  <section class="section searchable" id="information">
+    <div class="section-head">
+      <div><div class="eyebrow">About my work</div><h2>Education and background</h2></div><a href="about.html">Read my background →</a>
+    </div>
+    <article class="education-entry">
+      <div class="education-heading"><h3>B.Sc. in Electrical and Electronic Engineering</h3><span class="education-date">2019–2024</span></div>
+      <p class="education-institution">Bangladesh Army University of Engineering &amp; Technology (BAUET) · Natore, Bangladesh</p>
+      <p><strong>Thesis:</strong> A Low-cost Radio Telescope Model for 21 cm H-line Detection<br><strong>Supervisor:</strong> Afzal Hossen, Lecturer, BAUET</p>
+      <p><strong>Relevant coursework:</strong> Signals and Systems, Electrical and Electronic Systems, Engineering Electromagnetics, Solid State Devices, Optical Fiber Communication.</p>
+      <details><summary>Additional astronomy and scientific computing coursework</summary><p>Data-Driven Astronomy; Analyzing the Universe; Data Science with Python (Coursera); Introduction to Astrophysics (ASTRO 142, UoR); Machine Learning for Physics and Astronomy (Dr. Viviana Acquaviva); Introduction to Astronomy Research (Intro2Astro).</p></details>
+    </article>
+    <div class="info-grid background-grid">
+      <article class="info-card"><i class="fas fa-paper-plane"></i><h3>Research interests</h3><ul><li>Stellar populations and formation studies</li><li>Exoplanetary atmospheres and formation</li><li>Astronomy education</li><li>Gravitational lensing</li></ul></article>
+      <article class="info-card"><i class="fas fa-signal"></i><h3>Olympiads & outreach</h3><ul><li>IESO 2017 — 🥉 Bronze medal as participant</li><li>Bangladesh Team Leader, IOAA 2018–Present</li><li>Co-founder, BDOAA</li><li>Observational astronomy outreach</li></ul></article>
+      <article class="info-card" id="reading"><i class="fas fa-chalkboard-teacher"></i><h3>Teaching</h3><p>I develop Olympiad-focused astronomy lectures, notes, solved problems, and observational resources for students preparing for national and international competitions.</p><a href="olympiad.html#notes">Browse my notes →</a></article>
     </div>
   </section>
 
@@ -269,18 +300,6 @@ img{display:block;max-width:100%}button,input{font:inherit}
         </div>
       </div>
       <div class="resource-art"><img src="assets/home-v1/telescope.webp" width="800" height="1067" alt="Observational astronomy with a telescope" loading="lazy" decoding="async"></div>
-    </div>
-  </section>
-
-  <section class="section searchable" id="information">
-    <div class="section-head">
-      <div><div class="eyebrow">About my work</div><h2>Background and teaching</h2></div><a href="about.html">Read my background →</a>
-    </div>
-    <div class="info-grid">
-      <article class="info-card"><i class="fas fa-graduation-cap"></i><h3>Education</h3><p><strong>B.Sc. in Electrical and Electronic Engineering, 2023</strong><br>Bangladesh Army University of Engineering & Technology (BAUET).</p></article>
-      <article class="info-card"><i class="fas fa-paper-plane"></i><h3>Research interests</h3><ul><li>Stellar populations and formation studies</li><li>Exoplanetary atmospheres and formation</li><li>Astronomy education</li><li>Gravitational lensing</li></ul></article>
-      <article class="info-card"><i class="fas fa-signal"></i><h3>Olympiads & outreach</h3><ul><li>IESO 2017 — 🥉 Bronze medal as participant</li><li>Bangladesh Team Leader, IOAA 2018–Present</li><li>Co-founder, BDOAA</li><li>Observational astronomy outreach</li></ul></article>
-      <article class="info-card" id="reading"><i class="fas fa-chalkboard-teacher"></i><h3>Teaching</h3><p>I develop Olympiad-focused astronomy lectures, notes, solved problems, and observational resources for students preparing for national and international competitions.</p><a href="olympiad.html#notes">Browse my notes →</a></article>
     </div>
   </section>
 
