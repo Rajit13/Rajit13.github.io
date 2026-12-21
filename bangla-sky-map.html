@@ -9,16 +9,68 @@
 <link rel="stylesheet" href="assets/sky/sky.css?v=5">
 <script defer src="assets/sky/astronomy.min.js"></script>
 <script type="module" src="assets/sky/sky.js?v=9"></script>
+<style>
+/* Sky-map masthead and introduction */
+.mast{background:#0a121e;border-bottom:1px solid #25374b}
+.sky-nav{gap:20px;padding:18px 0}
+.sky-nav .sky-brand{display:flex;align-items:center;gap:12px;font:600 15px/1.3 system-ui,sans-serif;color:#e9f3fc}
+.brand-star{display:grid;place-items:center;width:40px;height:40px;border:1px solid #34536a;border-radius:13px;background:#142839;color:#a5d8f0;font-size:24px}
+.sky-brand small{display:block;margin-top:5px;font-size:8px;letter-spacing:1.8px;color:#8aa9be;font-weight:500}
+.sky-nav-links{display:flex;gap:10px;flex-wrap:wrap}
+.sky-nav-link{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border:1px solid #283b4e;border-radius:22px;color:#c2d6e5;text-decoration:none;font-size:14px}
+.sky-nav-link:hover{background:#192d40;border-color:#6092b0}.sky-nav-link svg{flex-shrink:0}
+.sky-hero{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(240px,.8fr);gap:16px 40px;align-items:center;padding:38px 0 22px}
+.sky-hero:before{content:"";position:absolute;inset:0 -18px;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 80% 40%,#15354c66,transparent 60%)}
+.sky-hero .eyebrow{display:flex;align-items:center;gap:8px;color:#9cbcd0;font-size:15px}
+.sky-hero .eyebrow span{width:6px;height:6px;border-radius:50%;background:#a5d8f0;box-shadow:0 0 14px #a5d8f066}
+.sky-hero h1{font-size:clamp(2.4rem,4.8vw,4rem);font-weight:normal;line-height:1.15;margin:15px 0 16px;letter-spacing:0}
+.sky-hero h1 span{color:#a5d8f0}
+.sky-hero .sky-lead{font-size:18px;line-height:1.7;color:#becfdd;max-width:56ch}
+.sky-hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 18px}
+.sky-cta{display:inline-flex;gap:16px;align-items:center;justify-content:center;padding:10px 19px;border-radius:24px;border:1px solid #a5d8f0;background:#a5d8f0;color:#102333;text-decoration:none;font-size:17px}
+.sky-cta.secondary{background:#132333;color:#dfedf7;border-color:#314c63}
+.sky-cta:hover{filter:brightness(1.12)}
+.sky-features{display:flex;flex-wrap:wrap;gap:8px 18px;list-style:none;margin:0;padding:0;color:#90aabe;font-size:14px}
+.sky-features li:before{content:"";display:inline-block;width:4px;height:4px;margin:0 7px 3px 0;border-radius:50%;background:#79b5cd}
+.sky-hero-art{text-align:center;min-width:0}.sky-hero-art svg{display:block;width:100%;max-width:420px;margin:auto}
+.sky-art-caption{font-size:15px;color:#91afc4}
+.sky-reading-note{grid-column:1/-1;border-top:1px solid #283b4e;padding-top:14px;font-size:14px;color:#91afc4}
+.sky-reading-note summary{cursor:pointer;width:fit-content}
+.sky-reading-note p{padding-top:9px;max-width:95ch;font-size:15px}
+#controls{scroll-margin-top:18px}
+@media(max-width:760px){.sky-nav{align-items:flex-start;gap:14px}.sky-nav-links{gap:8px}.sky-nav-link{font-size:13px;padding:7px 10px}.sky-hero{grid-template-columns:1fr;padding:28px 0 18px;gap:18px}.sky-hero h1{font-size:clamp(2.4rem,8.5vw,3.6rem)}.sky-hero-art{display:none}.sky-hero .sky-lead{font-size:17px}.sky-hero-actions{gap:9px}.sky-cta{font-size:16px;padding:9px 15px}.sky-features{gap:6px 13px}.sky-reading-note{grid-column:auto}}
+</style>
 </head>
 <body>
 <header class="mast">
- <div class="wrap nav"><a href="index.html">Fahim Rajit Hossain</a><a href="astro-bangla-dict.html#bn-star-names">তারার বাংলা নাম ও মাসিক মানচিত্র ↗</a><a href="https://youtube.com/playlist?list=PLBG7pGdMEXvg&amp;si=ElcRow72jYUUy0GD" target="_blank" rel="noopener noreferrer" aria-label="YouTube-এ তারাচিত্রের ভিডিও টিউটোরিয়াল, নতুন ট্যাবে খুলবে" style="display:inline-flex;align-items:center;gap:.4em"><svg aria-hidden="true" focusable="false" width="20" height="15" viewBox="0 0 24 18"><path fill="#F03" d="M23.5 2.85A3 3 0 0 0 21.4.7C19.5.19 12 .19 12 .19S4.5.19 2.6.7A3 3 0 0 0 .5 2.85 31 31 0 0 0 0 9c0 2.03.17 4.1.5 6.15a3 3 0 0 0 2.1 2.15c1.9.51 9.4.51 9.4.51s7.5 0 9.4-.51a3 3 0 0 0 2.1-2.15c.33-2.05.5-4.12.5-6.15s-.17-4.1-.5-6.15z"/><path fill="#fff" d="m9.5 5.3 6.4 3.7-6.4 3.7z"/></svg><span>তারাচিত্রের ভিডিও টিউটোরিয়াল <span aria-hidden="true">↗</span></span></a></div>
+ <div class="wrap nav sky-nav">
+  <a class="sky-brand" href="index.html" lang="en"><span class="brand-star" aria-hidden="true">✦</span><span>Fahim Rajit Hossain<small>ASTRONOMY · OPEN RESOURCES</small></span></a>
+  <nav class="sky-nav-links" aria-label="সহায়ক পৃষ্ঠা"><a class="sky-nav-link" href="astro-bangla-dict.html#bn-star-names">তারার বাংলা নাম ও মাসিক মানচিত্র ↗</a><a href="https://youtube.com/playlist?list=PLBG7pGdMEXvg&amp;si=ElcRow72jYUUy0GD" target="_blank" rel="noopener noreferrer" aria-label="YouTube-এ তারাচিত্রের ভিডিও টিউটোরিয়াল, নতুন ট্যাবে খুলবে" class="sky-nav-link"><svg aria-hidden="true" focusable="false" width="20" height="15" viewBox="0 0 24 18"><path fill="#F03" d="M23.5 2.85A3 3 0 0 0 21.4.7C19.5.19 12 .19 12 .19S4.5.19 2.6.7A3 3 0 0 0 .5 2.85 31 31 0 0 0 0 9c0 2.03.17 4.1.5 6.15a3 3 0 0 0 2.1 2.15c1.9.51 9.4.51 9.4.51s7.5 0 9.4-.51a3 3 0 0 0 2.1-2.15c.33-2.05.5-4.12.5-6.15s-.17-4.1-.5-6.15z"/><path fill="#fff" d="m9.5 5.3 6.4 3.7-6.4 3.7z"/></svg><span>তারাচিত্রের ভিডিও টিউটোরিয়াল <span aria-hidden="true">↗</span></span></a></nav>
+ </div>
 </header>
 <main class="wrap">
- <section class="intro" aria-labelledby="page-title">
-  <p class="eyebrow">পর্যবেক্ষণমূলক জ্যোতির্বিজ্ঞান</p>
-  <h1 id="page-title">নিজের বাংলা তারাচিত্র তৈরি করুন</h1>
-  <p>স্থান, তারিখ ও সময় বদলে দেখুন দিগন্তের ওপরে কোন তারাগুলো থাকবে। বাংলা নাম না থাকলেও নির্বাচিত আপাত মানের সীমার মধ্যে α, β ও γ চিহ্ন দেখা যাবে। রঙিন মানচিত্রে তাদের বিন্দু গাঢ় সবুজ; অন্য চিহ্নিত তারার বিন্দু লাল।</p>
+ <section class="intro sky-hero" aria-labelledby="page-title">
+  <div class="sky-hero-copy">
+   <p class="eyebrow"><span aria-hidden="true"></span> পর্যবেক্ষণমূলক জ্যোতির্বিজ্ঞান</p>
+   <h1 id="page-title">নিজের বাংলায়<br><span>তারাচিত্র তৈরি কর!</span></h1>
+   <p class="sky-lead">তোমার স্থান, তোমার সময়, তোমার আকাশ।<br>বাংলা নামসহ তারা চেনো, অনুশীলন কর, আর মানচিত্র সঙ্গে রাখো।</p>
+   <div class="sky-hero-actions"><a class="sky-cta" href="#controls">তারাচিত্র তৈরি কর <span aria-hidden="true">↘</span></a><a class="sky-cta secondary" href="starcharts101/">তারাচিত্র পড়তে শেখো <span aria-hidden="true">↗</span></a></div>
+   <ul class="sky-features" aria-label="সুবিধা"><li>বাংলা তারার নাম</li><li>নাম ছাড়া অনুশীলন</li><li><span lang="en">PNG / SVG</span> ডাউনলোড</li></ul>
+  </div>
+  <div class="sky-hero-art" aria-hidden="true">
+   <svg viewBox="0 0 420 320" focusable="false">
+    <defs><radialGradient id="sky-halo"><stop stop-color="#368bb3" stop-opacity=".18"/><stop offset="1" stop-color="#368bb3" stop-opacity="0"/></radialGradient></defs>
+    <circle cx="210" cy="155" r="155" fill="url(#sky-halo)"/>
+    <g fill="none" stroke="#8bcde8" stroke-width=".7" opacity=".22"><circle cx="210" cy="155" r="125"/><circle cx="210" cy="155" r="90"/><circle cx="210" cy="155" r="45"/><path d="M85 155h250M210 30v250M122 67l176 176M122 243L298 67"/></g>
+    <ellipse cx="210" cy="155" rx="145" ry="49" transform="rotate(-32 210 155)" fill="none" stroke="#99d9ef" stroke-opacity=".35" stroke-dasharray="3 7"/>
+    <path d="M144 93L243 110L225 159L170 169L144 93M170 169L145 231M225 159L268 225M170 169L197 165L225 159" fill="none" stroke="#a5d8f0" stroke-width="1.5" opacity=".65"/>
+    <g fill="#dff5ff"><circle cx="144" cy="93" r="4"/><circle cx="243" cy="110" r="3.3"/><circle cx="225" cy="159" r="2.5"/><circle cx="170" cy="169" r="2.6"/><circle cx="197" cy="165" r="2.5"/><circle cx="145" cy="231" r="3.1"/><circle cx="268" cy="225" r="4.5"/></g>
+    <g fill="#9dc9df" opacity=".6"><circle cx="96" cy="98" r="1.2"/><circle cx="288" cy="73" r="1.5"/><circle cx="315" cy="176" r="1"/><circle cx="114" cy="190" r="1.5"/><circle cx="240" cy="263" r="1"/><circle cx="183" cy="54" r="1.2"/><circle cx="310" cy="243" r="1.3"/><circle cx="338" cy="105" r="1"/><circle cx="73" cy="251" r="1"/><circle cx="189" cy="207" r="1"/></g>
+    <g fill="#8eb6cb" font-family="Kalpurush,serif" font-size="15" text-anchor="middle"><text x="210" y="20">উত্তর</text><text x="210" y="305">দক্ষিণ</text><text x="61" y="161">পূর্ব</text><text x="361" y="161">পশ্চিম</text></g>
+   </svg>
+   <span class="sky-art-caption">আকাশ চেনার শুরু এখানেই</span>
+  </div>
+  <details class="sky-reading-note"><summary>মানচিত্রের চিহ্ন ও রং</summary><p>স্থান, তারিখ ও সময় বদলে দেখুন দিগন্তের ওপরে কোন তারাগুলো থাকবে। বাংলা নাম না থাকলেও নির্বাচিত আপাত মানের সীমার মধ্যে α, β ও γ চিহ্ন দেখা যাবে। রঙিন মানচিত্রে তাদের বিন্দু গাঢ় সবুজ; অন্য চিহ্নিত তারার বিন্দু লাল।</p></details>
  </section>
  <div class="workspace">
   <form id="controls" class="panel" novalidate>
