@@ -9,7 +9,7 @@
  --site-serif:"Site Kalpurush","Site Roman","Latin Modern Roman",Georgia,serif;
  --site-bold:"Site Kalpurush","Site Sans",Arial,sans-serif;
  --site-paper:#f8f7f2;
- --site-ink:light-dark(#493326,#edf2fa);
+ --site-ink:light-dark(#25231f,#edf2fa);
  --site-nav:light-dark(#f0eee5,#121923);
  --site-line:light-dark(#cfc9b9,#47566b);
 }
@@ -77,3 +77,22 @@ html[data-site-theme="light"] body {--shadow:0 12px 35px rgba(91,60,36,.12)}
 /* Match the reference's softly rendered CMU OpenType outlines while keeping
    Bengali metrics unchanged. Larger optically sized Latin text improves readability. */
 .term-en {font-size:16px;font-weight:500}
+
+/* Day: a restrained three-ink palette on warm paper. */
+:root[data-site-theme="light"]{
+ --site-ink:#25231f;
+ --text:#25231f;
+ --muted:#4a443d;
+ --blue:#193650;
+ --green:#86502e;
+ --amber:#895421;
+ --accent:#193650;
+ --button:#193650;
+}
+html[data-site-theme="light"] h1,
+html[data-site-theme="light"] h2,
+html[data-site-theme="light"] h3 {color:#193650}
+html[data-site-theme="light"] .orbit-card h3,
+html[data-site-theme="light"] .graph-label h3,
+html[data-site-theme="light"] .hero-visual h3,
+html[data-site-theme="light"] .feature-visual h3{color:#edf2fa}
