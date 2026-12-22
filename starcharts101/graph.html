@@ -31,6 +31,49 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},cht
 .book-sources{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 4px 16px;padding:0;list-style:none;counter-reset:book-source;color:light-dark(#25231f,#d8e2ef);font-size:14px;line-height:1.6}.book-sources li{position:relative;counter-increment:book-source;padding:15px 16px 15px 49px;border:1px solid light-dark(#c8c3b6,#303e52);border-radius:10px;background:light-dark(#f1eee8,#18212d)}.book-sources li::before{content:counter(book-source,decimal-leading-zero);position:absolute;left:14px;top:16px;color:light-dark(#4a443d,#8399b7);font-size:12px;font-weight:700}.source-name{display:block;color:light-dark(#25231f,#dbeaff);font-weight:650;line-height:1.5}.book-sources a.source-name{text-decoration:none;text-underline-offset:4px}.book-sources a.source-name:hover{text-decoration:underline;color:light-dark(#303030,#fff)}.book-sources a:focus-visible,.sources-pdf:focus-visible{outline:2px solid light-dark(#22445f,#85b7ff);outline-offset:4px;border-radius:3px}.source-arrow{display:inline-block;margin-left:5px;color:light-dark(#22445f,#85b7ff);font-size:13px}.source-description{margin:8px 0 0;color:light-dark(#4a443d,#b3c0d2);font-size:13px;line-height:1.65}.source-description a{overflow-wrap:anywhere}.sources-pdf{display:inline-block;margin:0 4px 12px;padding:8px 12px;border:1px solid light-dark(#c4beb0,#405675);border-radius:7px;font-size:13px;text-decoration:none}.sources-pdf:hover{background:light-dark(#ebe7de,#233249)}@media(max-width:650px){.book-sources{grid-template-columns:1fr}}
 
 @media(max-width:620px){.author-id a{font-size:24px!important}}
+
+/* The graph engine inserts its dark UI stylesheet at runtime. Scope these
+   overrides to day mode so it stays readable even after graph redraws. */
+html[data-site-theme="light"] .book-art{background:#f4efe5;box-shadow:inset 0 0 42px rgba(134,80,46,.07)}
+html[data-site-theme="light"] .book-art img{filter:invert(1)}
+html[data-site-theme="light"] .book-nav #toc-toggle{background:#e9e2d4;color:#193650;border-color:#c8bcaa}
+html[data-site-theme="light"] .book-nav a:hover,
+html[data-site-theme="light"] .book-nav button:hover{background:#193650;color:#f8f7f2;border-color:#193650;text-decoration:none}
+html[data-site-theme="light"] #kg-extra{background:#ede8de;color:#25231f;border-bottom-color:#c9c4b7}
+html[data-site-theme="light"] #kg-extra button,
+html[data-site-theme="light"] #kg-extra select{background:#f5f1e8;color:#193650;border-color:#c4b9a8}
+html[data-site-theme="light"] #kg-extra button:hover,
+html[data-site-theme="light"] #kg-extra select:hover{background:#e8dac5;border-color:#ad896a;color:#623d24}
+html[data-site-theme="light"] .plot .legend{background:#f1ede4;color:#25231f;border-bottom-color:#d8cebd}
+html[data-site-theme="light"] .legend .key::before{text-shadow:0 0 1px #594f41}
+html[data-site-theme="light"] #net{
+  color-scheme:light;background:radial-gradient(ellipse at center,#fdfbf5 0%,#eee8db 86%);
+}
+html[data-site-theme="light"] #net .node text{fill:#25231f;stroke:#fcf8ef;stroke-width:2.5px;font-family:var(--site-serif)}
+html[data-site-theme="light"] #net .node circle{stroke:#655849}
+html[data-site-theme="light"] #net .node circle[stroke="#fff"],
+html[data-site-theme="light"] #net .node:focus circle{stroke:#193650;stroke-width:2}
+html[data-site-theme="light"] #net .edge{stroke:#7e7869;opacity:.44}
+html[data-site-theme="light"] #net .edge.practice{stroke:#8a649f}
+html[data-site-theme="light"] #net .edge.exam{stroke:#468163}
+html[data-site-theme="light"] #net .edge.prerequisite{stroke:#b34d44!important}
+html[data-site-theme="light"] #net .edge.dim{opacity:.10}
+html[data-site-theme="light"] #net .edge.highlight,
+html[data-site-theme="light"] #net .edge:focus{opacity:1}
+html[data-site-theme="light"] #net .edge:focus{stroke:#193650}
+html[data-site-theme="light"] #details .kg-card{background:#f0ebe0;color:#25231f;border-color:#cfc3b1}
+html[data-site-theme="light"] #details .kg-muted{color:#5d554a}
+html[data-site-theme="light"] #details blockquote{border-left-color:#a87c54}
+html[data-site-theme="light"] #details .kg-link{background:#f5f0e6;color:#193650;border-color:#c9bcaa}
+html[data-site-theme="light"] #details .kg-link:hover,
+html[data-site-theme="light"] #details .kg-link:focus-visible{background:#f0e0c8;border-color:#a87c54;color:#674020}
+html[data-site-theme="light"] #details .kg-metric{color:#193650}
+html[data-site-theme="light"] #details .kg-badge{background:#f0e0c8;color:#674020;border-color:#bfab90}
+html[data-site-theme="light"] #method .kg-formula{background:#eee6d6;color:#25231f;border:1px solid #d8cab5}
+html[data-site-theme="light"] #method table{color:#25231f}
+html[data-site-theme="light"] #method td,
+html[data-site-theme="light"] #method th{border-bottom-color:#d2c5b3}
+html[data-site-theme="light"] #method th{background:#e8dfd0;color:#193650}
 </style>
 <link rel="stylesheet" href="../assets/css/site-theme.css?v=5">
 <script src="../assets/js/site-theme.js?v=1"></script>
