@@ -1,9 +1,9 @@
 /* Shared portfolio theme: Computer Modern Unicode + self-hosted Kalpurush.
    Charts and data graphics retain their original colours. */
-@font-face{font-family:"Site Roman";src:url("../fonts/cmu-serif.woff") format("woff");font-style:normal;font-weight:400;font-display:swap}
-@font-face{font-family:"Site Roman";src:url("../fonts/cmu-serif-italic.woff") format("woff");font-style:italic;font-weight:400;font-display:swap}
-@font-face{font-family:"Site Sans";src:url("../fonts/cmu-sans-bold.woff") format("woff");font-style:normal;font-weight:700;font-display:swap}
-@font-face{font-family:"Site Sans";src:url("../fonts/cmu-sans-bold-italic.woff") format("woff");font-style:italic;font-weight:700;font-display:swap}
+@font-face{font-family:"Site Roman";size-adjust:114%;src:url("../fonts/cmu-serif.woff2") format("woff2");font-style:normal;font-weight:400 500;font-display:swap}
+@font-face{font-family:"Site Roman";size-adjust:114%;src:url("../fonts/cmu-serif-italic.woff2") format("woff2");font-style:italic;font-weight:400 500;font-display:swap}
+@font-face{font-family:"Site Sans";size-adjust:104%;src:url("../fonts/cmu-sans-bold.woff2") format("woff2");font-style:normal;font-weight:700;font-display:swap}
+@font-face{font-family:"Site Sans";size-adjust:104%;src:url("../fonts/cmu-sans-bold-italic.woff2") format("woff2");font-style:italic;font-weight:700;font-display:swap}
 @font-face{font-family:"Site Kalpurush";src:url("../sky/kalpurush.ttf") format("truetype");font-style:normal;font-weight:100 900;font-display:swap;unicode-range:U+0964-0965,U+0980-09FF,U+200C-200D,U+25CC}
 :root{
  --site-serif:"Site Kalpurush","Site Roman","Latin Modern Roman",Georgia,serif;
@@ -73,3 +73,7 @@ html[data-site-theme="light"] a:focus-visible,
 html[data-site-theme="light"] button:focus-visible {outline-color:#9c6338}
 html[data-site-theme="light"] ::selection {background:#e5c7a8;color:#493326}
 html[data-site-theme="light"] body {--shadow:0 12px 35px rgba(91,60,36,.12)}
+
+/* Match the reference's softly rendered CMU OpenType outlines while keeping
+   Bengali metrics unchanged. Larger optically sized Latin text improves readability. */
+.term-en {font-size:16px;font-weight:500}
