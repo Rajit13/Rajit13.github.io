@@ -117,6 +117,17 @@
 .textbook-profile .volume-next h4{font-size:1.65rem;margin:.3rem 0;color:var(--blue)}
 .volume-next p{margin:.35rem 0}
 @media(max-width:760px){.textbook-profile .textbook-lead{grid-template-columns:1fr}.textbook-cover{max-width:280px}.textbook-profile .textbook-chapters,.textbook-profile .textbook-highlights,.textbook-profile .foreword-grid{grid-template-columns:1fr}}
+
+/* The cover is the original artwork, with a real-looking page block and spine. */
+.textbook-profile .book-scene{display:grid;place-items:center;perspective:900px;background:none;border:0;border-radius:0;overflow:visible;padding:17px 25px 24px 10px}
+.book-scene .book-object{display:block;position:relative;width:100%;max-width:270px;aspect-ratio:7/9;transform:rotateY(-17deg) rotateX(2deg);transform-style:preserve-3d;transition:transform .4s cubic-bezier(.2,.75,.25,1);box-shadow:10px 17px 27px rgba(0,0,0,.25);border-radius:2px 4px 4px 2px;outline-offset:5px}
+.book-scene .book-object img{display:block;width:100%;height:100%;max-height:none;object-fit:contain;border-radius:2px 4px 4px 2px;position:relative;backface-visibility:hidden}
+.book-scene .book-object::before{content:"";position:absolute;left:100%;top:2px;bottom:2px;width:18px;transform-origin:left center;transform:rotateY(90deg);background:repeating-linear-gradient(90deg,#f7f0e2 0px,#f7f0e2 2px,#d1c7b4 2px,#ded5c4 3px);border-right:2px solid #202c46}
+.book-scene .book-object::after{content:"";position:absolute;inset:0;background:#1d2741;border-radius:2px 4px 4px 2px;transform:translateZ(-18px);box-shadow:3px 8px 12px rgba(0,0,0,.2)}
+.book-spine{position:absolute;inset:0 auto 0 0;width:11px;pointer-events:none;border-radius:2px 0 0 2px;background:linear-gradient(90deg,rgba(0,0,0,.28),rgba(255,255,255,.11) 42%,transparent)}
+.book-scene .book-object:hover,.book-scene .book-object:focus-visible{transform:translateY(-5px) rotateY(-5deg) rotateX(0)}
+@media(prefers-reduced-motion:reduce){.book-scene .book-object{transition:none}.book-scene .book-object:hover,.book-scene .book-object:focus-visible{transform:rotateY(-17deg) rotateX(2deg)}}
+.textbook-authors a{color:var(--blue);text-decoration:underline;text-underline-offset:.15em}
 </style>
 <link rel="stylesheet" href="assets/css/site-theme.css?v=5">
 <script src="assets/js/site-theme.js?v=1"></script>
@@ -196,11 +207,11 @@
 
 <section class="block" id="books"><div class="shell"><div class="section-head"><div><div class="eyebrow">Books & long-term projects</div><h2>Astronomy in Bengali and beyond</h2></div><p>Long-form resources that grew out of the same goal: make technical astronomy more approachable without stripping away the mathematics and physics.</p></div><div class="edu-grid"><article class="edu-card textbook-profile" id="astrobook" aria-labelledby="astrobook-title">
   <div class="textbook-lead">
-    <figure class="textbook-cover"><img src="assets/home-v1/astrobook-cover.jpg" width="260" height="372" alt="Cover of জ্যোতির্বিজ্ঞানের যতকিছু — অলিম্পিয়াড ও অন্যান্য" loading="lazy" decoding="async"></figure>
+    <figure class="textbook-cover book-scene"><a class="book-object" href="https://www.rokomari.com/book/471442/jyotirbigganer-jotokichu" target="_blank" rel="noopener" aria-label="View the book on Rokomari"><img src="assets/home-v1/astrobook-cover-final.png" width="560" height="720" alt="জ্যোতির্বিজ্ঞানের যতকিছু — অলিম্পিয়াড ও অন্যান্য, original book cover" loading="lazy" decoding="async"><span class="book-spine" aria-hidden="true"></span></a></figure>
     <div>
       <div class="smallcap">Volume I · Published February 2026</div>
       <h3 id="astrobook-title" lang="bn">জ্যোতির্বিজ্ঞানের যতকিছু — অলিম্পিয়াড ও অন্যান্য</h3>
-      <p class="textbook-authors">Fahim Rajit Hossain Shwadhin &amp; Md. Mahmudunnobe</p>
+      <p class="textbook-authors">Fahim Rajit Hossain Shwadhin &amp; <a href="https://scholar.google.com/citations?hl=en&amp;user=DwX_DnoAAAAJ" target="_blank" rel="noopener">Md. Mahmudunnobe</a></p>
       <p class="textbook-biblio">Tamralipi · First edition, February 2026 · ISBN 978-984-99963-7-8</p>
       <p>Our first astronomy textbook grew out of years of preparing lecture notes for the Bangladesh Astronomy Olympiad and our own experience of learning astronomy with limited resources in Bangla. It takes readers beyond the stories of the night sky and into the mathematics and physics behind them.</p>
       <p>Designed for motivated high-school and early university students, it builds progressively from the geometry of the sky to the measurement and interpretation of starlight. Although written with the IOAA syllabus in mind, it is equally intended for readers who want to learn astronomy systematically in their own language.</p>
