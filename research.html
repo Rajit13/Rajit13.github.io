@@ -86,6 +86,36 @@
 .project-by a:hover{text-decoration-color:currentColor}
 .card-body .working-manuscript{padding:12px 14px;margin:14px 0;border:1px solid var(--line);border-left:3px solid var(--green);border-radius:9px;background:light-dark(#f4e5ce,rgba(141,226,189,.07));color:light-dark(#674020,#d9e7f6);font-size:.95rem;line-height:1.5}
 .working-manuscript .manuscript-status{display:block;margin-bottom:4px;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--green)}
+
+/* Textbook profile: compact contents, original forewords, and sequel preview. */
+.textbook-profile{grid-column:1/-1}
+.textbook-profile .textbook-lead{display:grid;grid-template-columns:minmax(220px,300px) minmax(0,1fr);gap:clamp(20px,4vw,42px);padding:clamp(18px,3vw,32px);align-items:start}
+.textbook-profile .textbook-cover{margin:0;min-width:0;border:1px solid var(--line);border-radius:12px;background:light-dark(#f1ebe1,#101c2d);overflow:hidden}
+.textbook-cover img{display:block;width:100%;height:auto;max-height:450px;object-fit:contain}
+.textbook-profile h3{font-size:clamp(1.65rem,3vw,2.2rem);line-height:1.3;margin:.3rem 0 .5rem}
+.textbook-profile .textbook-authors{color:var(--muted);font-size:1rem;margin:0 0 .65rem}
+.textbook-profile .textbook-details{padding:0 clamp(18px,3vw,32px) clamp(18px,3vw,32px)}
+.textbook-profile h4{font-size:1.3rem;margin:1.2rem 0 .6rem;color:var(--blue)}
+.textbook-profile .textbook-chapters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;list-style:none;margin:0;padding:0}
+.textbook-chapters li{display:flex;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:light-dark(#f5f1e8,rgba(18,32,51,.65))}
+.textbook-chapters .chapter-no{color:var(--green);font-weight:700;flex:none}
+.textbook-chapters strong{display:block;color:var(--blue);margin-bottom:3px}
+.textbook-chapters small{display:block;color:var(--muted);font-size:.93rem;line-height:1.45}
+.textbook-profile .textbook-highlights{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 22px;padding-left:1.2rem;color:var(--text);margin:0 0 18px}
+.textbook-highlights li{padding-left:2px}
+.textbook-profile .edition-note{border-left:4px solid var(--green);padding:11px 14px;border-radius:7px;background:light-dark(#f4e5ce,rgba(141,226,189,.08));color:light-dark(#674020,#d5e3f2);font-size:.92rem}
+.textbook-profile .foreword-feature{margin:0;padding:clamp(15px,2.5vw,25px);border-left:4px solid var(--green);border-radius:10px;background:light-dark(#f4e5ce,rgba(141,226,189,.08));color:light-dark(#674020,#e0edf9)}
+.textbook-profile .foreword-feature p{color:inherit;margin:.55em 0;max-width:90ch}
+.textbook-profile blockquote footer{font-size:.94rem;font-weight:700;color:var(--text);margin-top:10px}
+.textbook-profile .foreword-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 0}
+.foreword-grid blockquote{margin:0;padding:14px;border:1px solid var(--line);border-radius:10px;background:light-dark(#f5f1e8,rgba(18,32,51,.55));color:var(--text)}
+.foreword-grid blockquote p{color:inherit;margin:0;line-height:1.6}
+.foreword-grid blockquote footer small{display:block;font-weight:400;color:var(--muted)}
+.textbook-profile .volume-next{margin-top:22px;padding:16px 18px;border:1px solid var(--line-strong);border-radius:12px;background:light-dark(#eae8de,rgba(18,37,58,.72))}
+.volume-next .smallcap{color:var(--green)}
+.textbook-profile .volume-next h4{font-size:1.65rem;margin:.3rem 0;color:var(--blue)}
+.volume-next p{margin:.35rem 0}
+@media(max-width:760px){.textbook-profile .textbook-lead{grid-template-columns:1fr}.textbook-cover{max-width:280px}.textbook-profile .textbook-chapters,.textbook-profile .textbook-highlights,.textbook-profile .foreword-grid{grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="assets/css/site-theme.css?v=5">
 <script src="assets/js/site-theme.js?v=1"></script>
@@ -163,7 +193,56 @@
 
 
 
-<section class="block" id="books"><div class="shell"><div class="section-head"><div><div class="eyebrow">Books & long-term projects</div><h2>Astronomy in Bengali and beyond</h2></div><p>Long-form resources that grew out of the same goal: make technical astronomy more approachable without stripping away the mathematics and physics.</p></div><div class="edu-grid"><article class="edu-card"><div class="edu-media"><img src="images/Book_image.jpg" alt="Cover or promotional visual for the Bengali astronomy book" loading="lazy" decoding="async"></div><div class="edu-body"><div class="smallcap">Book</div><h3>জ্যোতির্বিজ্ঞানের যতকিছু — অলিম্পিয়াড ও অন্যান্য</h3><p>A Bengali astronomy textbook developed with Md. Mahmudunnobe, built around Astronomy Olympiad preparation while also serving as an introduction to mathematical and physical astronomy. The project grew from the lack of sufficiently detailed Bengali resources we encountered when we began studying astronomy.</p><div class="buttons"><a class="button primary" href="https://www.rokomari.com/book/471442/jyotirbigganer-jotokichu" target="_blank" rel="noopener">Book page ↗</a><a class="button" href="website_docs/Astrobook_Preview.pdf" target="_blank" rel="noopener">Preview ↗</a><a class="button" href="libration.html">Sample articles</a></div></div></article><article class="edu-card" id="surjya-siddhanta"><div class="edu-media"><img src="images/earth_mars_positions_trace.gif" alt="Astronomical orbital-position diagram" loading="lazy" decoding="async"></div><div class="edu-body"><div class="smallcap">Open translation & annotation project</div><h3>আধুনিক সূর্যসিদ্ধান্ত · Modern Surya Siddhanta</h3><p>An ongoing modern Bengali translation and explanatory annotation of the Surya Siddhanta. The aim is to make historical astronomical ideas readable to a present-day Bengali audience while adding modern terminology and context where useful.</p><div class="buttons"><a class="button primary" href="website_docs/Modern_Surjya.pdf" target="_blank" rel="noopener">Open PDF ↗</a></div></div></article></div></div></section>
+<section class="block" id="books"><div class="shell"><div class="section-head"><div><div class="eyebrow">Books & long-term projects</div><h2>Astronomy in Bengali and beyond</h2></div><p>Long-form resources that grew out of the same goal: make technical astronomy more approachable without stripping away the mathematics and physics.</p></div><div class="edu-grid"><article class="edu-card textbook-profile" id="astrobook" aria-labelledby="astrobook-title">
+  <div class="textbook-lead">
+    <figure class="textbook-cover"><img src="images/Book_image.jpg" alt="Cover of জ্যোতির্বিজ্ঞানের যতকিছু — অলিম্পিয়াড ও অন্যান্য" loading="lazy" decoding="async"></figure>
+    <div>
+      <div class="smallcap">Volume I · Published Bengali textbook</div>
+      <h3 id="astrobook-title" lang="bn">জ্যোতির্বিজ্ঞানের যতকিছু — অলিম্পিয়াড ও অন্যান্য</h3>
+      <p class="textbook-authors">Fahim Rajit Hossain Shwadhin &amp; Md. Mahmudunnobe</p>
+      <p>Our first astronomy textbook grew out of years of preparing lecture notes for the Bangladesh Astronomy Olympiad and our own experience of learning astronomy with limited resources in Bangla. It takes readers beyond the stories of the night sky and into the mathematics and physics behind them.</p>
+      <p>Designed for motivated high-school and early university students, it builds progressively from the geometry of the sky to the measurement and interpretation of starlight. Although written with the IOAA syllabus in mind, it is equally intended for readers who want to learn astronomy systematically in their own language.</p>
+      <div class="buttons"><a class="button primary" href="https://www.rokomari.com/book/471442/jyotirbigganer-jotokichu" target="_blank" rel="noopener">View on Rokomari ↗</a><a class="button" href="website_docs/Astrobook_Preview.pdf" target="_blank" rel="noopener">Original preview (PDF) ↗</a><a class="button" href="libration.html">Sample articles</a></div>
+    </div>
+  </div>
+  <div class="textbook-details">
+    <h4>Four core chapters</h4>
+    <ol class="textbook-chapters">
+      <li><span class="chapter-no">01</span><div><strong lang="bn">জ্যামিতি এবং জ্যোতির্বিজ্ঞান</strong><small>Astronomy and Geometry: celestial geometry, astronomical phenomena, and geometrical problem solving.</small></div></li>
+      <li><span class="chapter-no">02</span><div><strong lang="bn">বিকিরণ সূত্রাবলী</strong><small>Radiation Laws: spectra and spectral lines, quantitative measurements of light, luminosity, flux, and planetary temperatures.</small></div></li>
+      <li><span class="chapter-no">03</span><div><strong lang="bn">নাক্ষত্রিক উজ্জ্বলতা পরিমাপ</strong><small>Stellar Photometry: magnitude scales, photometric systems, observational data, and surface brightness.</small></div></li>
+      <li><span class="chapter-no">04</span><div><strong lang="bn">নাক্ষত্রিক পর্যবেক্ষণ</strong><small>Stellar Observations: telescopes, stellar colours, extinction, number density, Olbers' paradox, and the Hertzsprung–Russell diagram.</small></div></li>
+    </ol>
+    <h4>What makes the book different?</h4>
+    <ul class="textbook-highlights">
+      <li>Mathematical derivations, diagrams, and worked examples that connect theory with astronomical observations.</li>
+      <li>Three levels of practice problems (A, B, C), from direct applications to challenging problem solving.</li>
+      <li>References to related national and international Olympiad problems, including theory, data analysis, planetarium and observation tasks.</li>
+      <li>Dedicated notes on astronomical conventions, scientific references and the physical reasoning behind equations.</li>
+      <li>Appendices on approximations, dimensional analysis, graph fitting and Olympiad marking approaches.</li>
+      <li>Reference tables of constants, units, solar and lunar parameters, planetary data, hydrogen spectral lines and celestial coordinate systems, with terminology and suggested reading.</li>
+    </ul>
+    <p class="edition-note"><strong>Edition note:</strong> The published first volume and its original preview share these core chapters and reference tables. The authors continue to maintain and revise the source with corrections and additions; details in the preview or printed edition may differ from the latest working version.</p>
+    <h4>From the foreword <span lang="bn">· মুখবন্ধ</span></h4>
+    <blockquote class="foreword-feature" lang="en">
+      <p>International Olympiad on Astronomy and Astrophysics (IOAA) is a competition that emphasizes providing equal opportunities for students from all parts of the world to experience the joy of astronomy. We believe that students everywhere are passionate about astronomy and possess the innate skills needed to become excellent professional astronomers. The current imbalance in the global distribution of astronomy researchers is largely a result of unequal access to resources and opportunities.</p>
+      <p>To address this, it is essential to make educational materials available in languages beyond English. This book, serving as a comprehensive resource in Bangla for IOAA preparation, is a welcome step in that direction. Bangla is one of the most widely spoken languages in the world, and this resource will benefit not only students in Bangladesh but also Bangla-speaking students worldwide. The young leaders of the BDOAA program have already brought about a marked improvement in the performance of the Bangladesh team at IOAA, which now regularly wins awards. I am confident that they are the right group to produce this resource book in Bangla.</p>
+      <p>I wish the book every success.</p>
+      <footer>Prof. Aniket Sule <span class="textbook-authors">· President, IOAA (as credited in the foreword)</span></footer>
+    </blockquote>
+    <div class="foreword-grid">
+      <blockquote lang="bn"><p>“আনন্দের বিষয় এই যে, তারা এমন একটি বই লিখেছে যা গণনা এবং সমস্যা সমাধান শেখায়।”</p><footer>প্রফেসর আব্দুল্লাহ শামস বিন তারিক<small>পদার্থবিজ্ঞান বিভাগ, রাজশাহী বিশ্ববিদ্যালয়</small></footer></blockquote>
+      <blockquote lang="bn"><p>“… বাংলাদেশের স্কুল থেকে শুরু করে বিশ্ববিদ্যালয়ের ছাত্রছাত্রী, বা সাধারণ উৎসুক পাঠক, সবার জন্যই একটি মূল্যবান পাঠ্য হয়ে থাকবে।”</p><footer>ডক্টর আনোয়ার জামান সজীব<small>জ্যোতির্বিজ্ঞানী, মুখবন্ধের লেখক</small></footer></blockquote>
+      <blockquote lang="bn"><p>“বাংলাদেশে জ্যোতির্বিজ্ঞান নিয়ে উৎসুক ছাত্র ছাত্রীদের জন্য রইল শুভকামনা, আশা করি মাহমুদ ও ফাহিমের এই উদ্যোগ তাদের অনুপ্রাণিত করবে।”</p><footer>ডক্টর তনিমা তাসনিম অনন্যা<small>জ্যোতির্বিজ্ঞানী, মুখবন্ধের লেখক</small></footer></blockquote>
+    </div>
+    <div class="volume-next" id="astrobook-volume-2">
+      <div class="smallcap">Volume II · Planned for 2027</div>
+      <h4 lang="bn">জ্যোতির্বিজ্ঞানের আরও কিছু</h4>
+      <p>The second volume is in development, continuing the knowledge and mathematical foundations built in <span lang="bn">জ্যোতির্বিজ্ঞানের যতকিছু</span>. It is intended to take readers further into astronomy and astrophysics, with the same emphasis on learning through reasoning and problem solving.</p>
+      <p><strong>Planned release:</strong> 2027.</p>
+    </div>
+  </div>
+</article><article class="edu-card" id="surjya-siddhanta"><div class="edu-media"><img src="images/earth_mars_positions_trace.gif" alt="Astronomical orbital-position diagram" loading="lazy" decoding="async"></div><div class="edu-body"><div class="smallcap">Open translation & annotation project</div><h3>আধুনিক সূর্যসিদ্ধান্ত · Modern Surya Siddhanta</h3><p>An ongoing modern Bengali translation and explanatory annotation of the Surya Siddhanta. The aim is to make historical astronomical ideas readable to a present-day Bengali audience while adding modern terminology and context where useful.</p><div class="buttons"><a class="button primary" href="website_docs/Modern_Surjya.pdf" target="_blank" rel="noopener">Open PDF ↗</a></div></div></article></div></div></section>
 
 <section class="block" id="skills"><div class="shell"><div class="section-head"><div><div class="eyebrow">Methods & tools</div><h2>Research toolkit</h2></div><p>The page is organized by what I actually use in scientific work rather than as a long software inventory.</p></div><div class="skills"><div class="skill"><div class="icon">🪐</div><h3>Atmospheric modeling</h3><p>ARCiS, PandExo, forward modeling, retrieval concepts, transmission spectroscopy, C/O ratio and metallicity studies.</p></div><div class="skill"><div class="icon">🌀</div><h3>Gravitational lensing</h3><p>lenstronomy, parametric lens models, Bayesian inference, mass-light comparisons, dark-matter questions.</p></div><div class="skill"><div class="icon">📊</div><h3>Astronomical data</h3><p>Python, SAOImage DS9, TOPCAT, data visualization, model comparison, scientific plotting and analysis workflows.</p></div><div class="skill"><div class="icon">⌨️</div><h3>Programming</h3><p>Python for research, plus experience with C, C++, HTML/CSS, and Git/GitHub-based project workflows.</p></div><div class="skill"><div class="icon">✍️</div><h3>Scientific communication</h3><p>LaTeX, technical writing, diagrams, teaching notes, presentations, open-source educational material and book development.</p></div><div class="skill"><div class="icon">🔭</div><h3>Observational astronomy</h3><p>Star charts, coordinate systems, telescope practice, magnitude estimation, celestial navigation and Olympiad observation training.</p></div></div></div></section>
 <section class="block" hidden><div class="shell"><div class="reading"><p><strong>Looking for a starting point?</strong> I have also written a Bengali guide to reading astronomy journals and building a literature-reading habit.</p></div></div></section>
