@@ -79,6 +79,9 @@ img{display:block;max-width:100%}button,input{font:inherit}
 .split{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,.65fr);gap:22px;align-items:start}
 .logo-card{border:1px solid var(--border);border-radius:12px;background:light-dark(#f4f2ee,#0d1520);padding:18px;display:flex;align-items:center;justify-content:center;min-height:180px}
 .logo-card img{max-width:100%;max-height:150px;object-fit:contain}
+.logo-card img.bdoaa-logo-day{display:none;width:auto;height:auto}
+html[data-site-theme="light"] .logo-card img.bdoaa-logo-day{display:block}
+html[data-site-theme="light"] .logo-card img.bdoaa-logo-night{display:none}
 #durbin .logo-card img{border-radius:50%}
 .achievement-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:22px}
 .achievement-card{padding:16px;border:1px solid var(--border);border-radius:10px;background:light-dark(#f3f1ec,#111923)}
@@ -297,7 +300,7 @@ img{display:block;max-width:100%}button,input{font:inherit}
         <p>Bangladesh Olympiad on Astronomy and Astrophysics (BDOAA) is a non-profit organization that organizes the regional and national olympiads on astronomy and astrophysics (A&A), hosts the national A&A camp in Bangladesh, and sends students to the International Olympiad on A&A (IOAA) co-founded by me back in 2018. BDOAA is the most prestigious competition on A&A in Bangladesh for school and college students and IOAA is the most prestigious international competition on A&A for students up to the age of eighteen.</p>
         <p>I've since been the lead academic member and trainer of the Olympiad and also acting as the <a href="https://www.ioaastrophysics.org/international-board/" target="_blank" rel="noopener">team leader of Bangladesh</a> since 2018 participating in China, Hungary, Estonia, Colombia, Georgia, and Poland in different editions of IOAA.</p>
       </div>
-      <a class="logo-card" href="https://bdoaa.bd/en" target="_blank" rel="noopener"><img src="images/white%20bdoaa.png" alt="Bangladesh Olympiad on Astronomy and Astrophysics logo"></a>
+      <a class="logo-card" href="https://bdoaa.bd/en" target="_blank" rel="noopener" aria-label="Bangladesh Olympiad on Astronomy and Astrophysics"><img class="bdoaa-logo-night" src="images/white%20bdoaa.png" alt=""><img class="bdoaa-logo-day" src="https://raw.githubusercontent.com/Astronomy-Olympiad-BDOAA/BDOAA-Problem-Booklet/e7a5f3466ebb57bb3de908872f8a0e68e3c93fdc/images/bdoaa-logo-day.png" width="2048" height="1091" alt=""></a>
     </div>
 
     <h3 class="subhead">Bangladesh Team results at International Olympiads under my leadership</h3>
