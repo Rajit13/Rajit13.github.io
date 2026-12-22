@@ -6,24 +6,26 @@
 <meta name="description" content="অক্ষাংশ, দ্রাঘিমাংশ, তারিখ ও সময় দিয়ে বাংলা তারাচিত্র তৈরি করুন। PNG বা SVG ডাউনলোড করুন।">
 <title>বাংলা তারাচিত্র তৈরি করুন · Fahim Rajit Hossain</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cpath fill=%27%2387cbe9%27 d=%27M12 0l2.8 9.2L24 12l-9.2 2.8L12 24l-2.8-9.2L0 12l9.2-2.8z%27/%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/sky/sky.css?v=5">
+<link rel="stylesheet" href="assets/sky/sky.css?v=6">
 <script defer src="assets/sky/astronomy.min.js"></script>
 <script type="module" src="assets/sky/sky.js?v=9"></script>
 <style>
 /* Sky-map navigation header */
-.mast{background:linear-gradient(115deg,#0b1522,#0d1b2b);border-bottom:1px solid #30465b}
+.mast{background:linear-gradient(115deg,light-dark(#f4f2ee,#0b1522),light-dark(#f3f0eb,#0d1b2b));border-bottom:1px solid light-dark(#c7c2b5,#30465b)}
 .sky-nav{gap:20px 28px;padding:20px 0}
-.sky-nav .sky-brand{display:flex;align-items:center;gap:13px;font:600 clamp(20px,1.8vw,24px)/1.2 "Palatino Linotype","Book Antiqua",Georgia,serif;letter-spacing:.015em;color:#edf6ff;text-decoration:none}
-.brand-star{display:grid;place-items:center;flex-shrink:0;width:46px;height:46px;border:1px solid #46677f;border-radius:14px;background:#172f41;color:#b9e8fa;font-size:27px}
-.sky-brand small{display:block;margin-top:7px;font:500 10px/1.4 system-ui,sans-serif;letter-spacing:1.7px;color:#a0bdcf}
+.sky-nav .sky-brand{display:flex;align-items:center;gap:13px;font:600 clamp(20px,1.8vw,24px)/1.2 "Palatino Linotype","Book Antiqua",Georgia,serif;letter-spacing:.015em;color:light-dark(#27333f,#edf6ff);text-decoration:none}
+.brand-star{display:grid;place-items:center;flex-shrink:0;width:46px;height:46px;border:1px solid light-dark(#c2bdae,#46677f);border-radius:14px;background:light-dark(#eeebe3,#172f41);color:light-dark(#2d4149,#b9e8fa);font-size:27px}
+.sky-brand small{display:block;margin-top:7px;font:500 10px/1.4 system-ui,sans-serif;letter-spacing:1.7px;color:light-dark(#304d5f,#a0bdcf)}
 .sky-nav-links{display:flex;gap:12px;flex-wrap:wrap;align-items:center;min-width:0}
-.sky-nav-link{display:inline-flex;align-items:center;gap:9px;padding:10px 17px;border:1px solid #385269;border-radius:26px;background:#122334;color:#dcebf5;text-decoration:none;font:400 18px/1.45 Kalpurush,serif;transition:background .18s ease,border-color .18s ease,color .18s ease}
-.sky-nav-link:hover{background:#1c354b;border-color:#83bdd8;color:#fff}
-.sky-nav-link:focus-visible,.sky-brand:focus-visible{outline:2px solid #a5d8f0;outline-offset:4px}
+.sky-nav-link{display:inline-flex;align-items:center;gap:9px;padding:10px 17px;border:1px solid light-dark(#c5c0b3,#385269);border-radius:26px;background:light-dark(#f0eee7,#122334);color:light-dark(#2a3944,#dcebf5);text-decoration:none;font:400 18px/1.45 Kalpurush,serif;transition:background .18s ease,border-color .18s ease,color .18s ease}
+.sky-nav-link:hover{background:light-dark(#ebe8df,#1c354b);border-color:light-dark(#31799b,#83bdd8);color:light-dark(#303030,#fff)}
+.sky-nav-link:focus-visible,.sky-brand:focus-visible{outline:2px solid light-dark(#2e7a9e,#a5d8f0);outline-offset:4px}
 .sky-nav-link svg{flex-shrink:0;width:22px;height:17px}
 @media(max-width:760px){.sky-nav{align-items:flex-start;gap:18px;padding:18px 0}.sky-nav-links{gap:9px;width:100%}.sky-nav-link{font-size:17px;padding:9px 13px;max-width:100%}.sky-brand small{font-size:9px;letter-spacing:1.5px}}
 @media(prefers-reduced-motion:reduce){.sky-nav-link{transition:none}}
 </style>
+<link rel="stylesheet" href="assets/css/site-theme.css?v=1">
+<script src="assets/js/site-theme.js?v=1"></script>
 </head>
 <body>
 <header class="mast">

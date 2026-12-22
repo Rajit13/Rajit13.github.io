@@ -1,0 +1,68 @@
+/* Shared portfolio theme: Computer Modern Unicode + self-hosted Kalpurush.
+   Charts and data graphics retain their original colours. */
+@font-face{font-family:"Site Roman";src:url("../fonts/cmu-serif.woff") format("woff");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"Site Roman";src:url("../fonts/cmu-serif-italic.woff") format("woff");font-style:italic;font-weight:400;font-display:swap}
+@font-face{font-family:"Site Sans";src:url("../fonts/cmu-sans-bold.woff") format("woff");font-style:normal;font-weight:700;font-display:swap}
+@font-face{font-family:"Site Sans";src:url("../fonts/cmu-sans-bold-italic.woff") format("woff");font-style:italic;font-weight:700;font-display:swap}
+@font-face{font-family:"Site Kalpurush";src:url("../sky/kalpurush.ttf") format("truetype");font-style:normal;font-weight:100 900;font-display:swap;unicode-range:U+0964-0965,U+0980-09FF,U+200C-200D,U+25CC}
+:root{
+ --site-serif:"Site Kalpurush","Site Roman","Latin Modern Roman",Georgia,serif;
+ --site-bold:"Site Kalpurush","Site Sans",Arial,sans-serif;
+ --site-paper:#f8f7f2;
+ --site-ink:light-dark(#20242b,#edf2fa);
+ --site-nav:light-dark(#f0eee5,#121923);
+ --site-line:light-dark(#cfc9b9,#47566b);
+}
+:root[data-site-theme="light"]{color-scheme:light!important}
+:root[data-site-theme="dark"]{color-scheme:dark!important}
+html[data-site-theme="light"] body{
+ background:radial-gradient(ellipse at 15% 0%,#f1eee2,transparent 30rem),var(--site-paper);
+}
+html[data-site-theme="light"] body:before{opacity:0}
+body,button,input,select,textarea,.page-nav a,.navlinks a,.sky-nav-link,.book-nav a,
+.term-en,.zodiac-month-table [lang="en"],.bn,.bangla,.constellation,.notice,.zodiac-explainer,.bn-math-row{
+ font-family:var(--site-serif);
+}
+body{font-family:var(--site-serif)!important}
+h1,h2,h3,h4,h5,h6,b,strong,th,.author-id a,.sky-brand,.brand,.hero-role,.eyebrow,.section-head h2{
+ font-family:var(--site-bold)!important;font-weight:700;
+}
+[lang="bn"].bn,[lang="bn"].bangla,.sky-nav .sky-nav-link,.sky-brand small,
+input[type="date"],input[type="time"],input[type="number"],#offset,#share-url,
+.zodiac-month-table [lang="en"],.term-en{font-family:var(--site-serif)!important}
+.author-id a{font-variant:normal;font-feature-settings:normal;letter-spacing:.01em}
+.hero h1{letter-spacing:-.03em}
+.page-nav a,.navlinks a,.book-nav a{font-size:clamp(14px,1.1vw,16px)}
+.page-nav input,.searchbox input{font-family:var(--site-serif)}
+html[data-site-theme="light"] .author-bar,html[data-site-theme="light"] .page-nav,
+html[data-site-theme="light"] .mast,html[data-site-theme="light"] .topbar,
+html[data-site-theme="light"] .book-nav{background:var(--site-nav);border-color:var(--site-line)}
+/* The chart has its own fixed light background and printable black star labels. */
+.chart-scroll{color-scheme:light}
+.chart-scroll .loading{color:#293749;background:#fff}
+.travel-map,#net,.nak-sky-chart-scroll,.zodiac-sky-scroll{color-scheme:dark}
+#net text{font-family:var(--site-serif)}
+.site-theme-toggle{
+ display:inline-flex;align-items:center;justify-content:center;gap:7px;flex:0 0 auto;
+ min-height:36px;padding:7px 11px;border:1px solid var(--site-line);
+ background:var(--site-nav);color:var(--site-ink);font:700 14px/1.2 var(--site-bold);
+ border-radius:999px;white-space:nowrap;cursor:pointer;
+}
+.site-theme-toggle:hover{filter:brightness(1.08)}
+.site-theme-toggle:focus-visible{outline:2px solid #497fc0;outline-offset:3px}
+.site-theme-toggle svg{width:17px;height:17px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.site-theme-toggle .theme-sun,.site-theme-toggle .theme-moon{display:none}
+[data-site-theme="dark"] .site-theme-toggle .theme-sun,[data-site-theme="light"] .site-theme-toggle .theme-moon{display:block}
+@media(max-width:760px){.site-theme-toggle{min-height:40px}.page-nav a,.navlinks a,.book-nav a{font-size:14px}.author-id a{font-size:clamp(20px,5vw,26px)}}
+@media print{.site-theme-toggle{display:none!important}}
+/* Preserve chart illustration overlays with their original dark ink environment. */
+.orbit-card,.graph-label,.hero-visual,.feature-visual{color-scheme:dark}
+/* Computer Modern's x-height is smaller than the former system font. */
+body{font-size:16px}
+body .btn,body .button,body .orcid-link,body .card-links a,
+body .book-nav a.active,body .sky-map-feature a{font-family:var(--site-bold)!important;font-weight:700}
+body .btn{font-size:14px}
+.sky-nav .sky-brand{font-size:clamp(19px,2vw,24px)}
+.orbit-card,.graph-label,.orbit-card strong,.graph-label strong{color:#edf2fa}
+.orbit-card p,.graph-label small{color:#c7d5e8}
+html[data-site-theme="light"] .graph-toolbar,html[data-site-theme="light"] .graph-options{background:var(--site-nav);color:var(--site-ink)}
