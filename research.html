@@ -105,9 +105,18 @@
 .textbook-profile .textbook-highlights{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 22px;padding-left:1.2rem;color:var(--text);margin:0 0 18px}
 .textbook-highlights li{padding-left:2px}
 .textbook-profile .edition-note{border-left:4px solid var(--green);padding:11px 14px;border-radius:7px;background:light-dark(#f4e5ce,rgba(141,226,189,.08));color:light-dark(#674020,#d5e3f2);font-size:.92rem}
-.textbook-profile .foreword-feature{margin:0;padding:clamp(15px,2.5vw,25px);border-left:4px solid var(--green);border-radius:10px;background:light-dark(#f4e5ce,rgba(141,226,189,.08));color:light-dark(#674020,#e0edf9)}
-.textbook-profile .foreword-feature p{color:inherit;margin:.55em 0;max-width:90ch}
-.textbook-profile blockquote footer{font-size:.94rem;font-weight:700;color:var(--text);margin-top:10px}
+.textbook-profile .foreword-feature{margin:0;padding:clamp(20px,4vw,40px);border-left:4px solid var(--green);border-radius:10px;background:light-dark(#f4e5ce,rgba(141,226,189,.08));color:var(--text)}
+.foreword-feature .quote-mark{display:block;font-family:Georgia,serif;font-size:clamp(3.8rem,7vw,5.5rem);line-height:.65;color:var(--green);margin-bottom:.12em}
+.textbook-profile .foreword-feature p{color:inherit;margin:.8em 0;max-width:85ch;font-size:1.05rem;line-height:1.75;font-style:italic}
+.textbook-profile blockquote footer{font-size:.94rem;font-weight:700;color:var(--text);margin-top:14px;padding:12px 0 0}
+.textbook-profile .foreword-feature footer{border-top:1px solid var(--line-strong);display:flex;flex-direction:column;gap:3px;align-items:flex-end;text-align:right}
+.foreword-feature footer a{color:var(--blue);text-decoration:underline;text-underline-offset:.18em;font-size:1.12rem}
+.foreword-feature footer small{color:var(--muted);font-weight:400}
+.textbook-profile .appendix-guide{margin:0 0 18px}
+.textbook-profile .volume-next .planned-chapters{grid-template-columns:repeat(3,minmax(0,1fr));margin:12px 0}
+.volume-next .planned-chapters li{align-items:center;min-height:62px}
+.volume-next .planned-chapters strong{margin:0}
+@media(max-width:760px){.textbook-profile .volume-next .planned-chapters{grid-template-columns:1fr}}
 .textbook-profile .foreword-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 0}
 .foreword-grid blockquote{margin:0;padding:14px;border:1px solid var(--line);border-radius:10px;background:light-dark(#f5f1e8,rgba(18,32,51,.55));color:var(--text)}
 .foreword-grid blockquote p{color:inherit;margin:0;line-height:1.6}
@@ -232,16 +241,23 @@
       <li>Three levels of practice problems (A, B, C), from direct applications to challenging problem solving.</li>
       <li>References to related national and international Olympiad problems, including theory, data analysis, planetarium and observation tasks.</li>
       <li>Dedicated notes on astronomical conventions, scientific references and the physical reasoning behind equations.</li>
-      <li>Appendices on approximations, dimensional analysis, graph fitting and Olympiad marking approaches.</li>
-      <li>Reference tables of constants, units, solar and lunar parameters, planetary data, hydrogen spectral lines and celestial coordinate systems, with terminology and suggested reading.</li>
     </ul>
-    <p class="edition-note"><strong>Edition note:</strong> The published first volume and its original preview share these core chapters and reference tables. The authors continue to maintain and revise the source with corrections and additions; details in the preview or printed edition may differ from the latest working version.</p>
+    <h4>Inside the appendix</h4>
+    <p>The four-part appendix is designed as both a problem-solving toolkit and a reference companion to the main chapters.</p>
+    <ol class="textbook-chapters appendix-guide">
+      <li><span class="chapter-no">A</span><div><strong>Mathematical toolkit</strong><small>Estimation, functional and graphical approximations, dimensional analysis, best-fit lines, and examples of Olympiad marking schemes.</small></div></li>
+      <li><span class="chapter-no">B</span><div><strong>Astronomical constants and units</strong><small>Universal constants, astronomical units, Sun and Moon parameters, planetary data and size comparisons, characteristic lengths and times, Greek symbols, hydrogen spectral lines, and a summary of celestial coordinate systems.</small></div></li>
+      <li><span class="chapter-no">C</span><div><strong>Suggested resources</strong><small>Books and websites for further independent study.</small></div></li>
+      <li><span class="chapter-no">D</span><div><strong lang="bn">পরিভাষা <span lang="en">· Terminology</span></strong><small>A glossary of astronomical terminology to connect the Bangla and English vocabulary used throughout the book.</small></div></li>
+    </ol>
+    <p class="edition-note"><strong>Second edition in preparation:</strong> A revised and more thoroughly error-corrected edition of <span lang="bn">জ্যোতির্বিজ্ঞানের যতকিছু</span> is being prepared, incorporating corrections, clarifications and additions to the original text. The published first edition and its original preview retain the same core chapters and reference tables, but may differ from the updated working manuscript.</p>
     <h4>From the foreword <span lang="bn">· মুখবন্ধ</span></h4>
     <blockquote class="foreword-feature" lang="en">
+      <span class="quote-mark" aria-hidden="true">“</span>
       <p>International Olympiad on Astronomy and Astrophysics (IOAA) is a competition that emphasizes providing equal opportunities for students from all parts of the world to experience the joy of astronomy. We believe that students everywhere are passionate about astronomy and possess the innate skills needed to become excellent professional astronomers. The current imbalance in the global distribution of astronomy researchers is largely a result of unequal access to resources and opportunities.</p>
       <p>To address this, it is essential to make educational materials available in languages beyond English. This book, serving as a comprehensive resource in Bangla for IOAA preparation, is a welcome step in that direction. Bangla is one of the most widely spoken languages in the world, and this resource will benefit not only students in Bangladesh but also Bangla-speaking students worldwide. The young leaders of the BDOAA program have already brought about a marked improvement in the performance of the Bangladesh team at IOAA, which now regularly wins awards. I am confident that they are the right group to produce this resource book in Bangla.</p>
       <p>I wish the book every success.</p>
-      <footer>Prof. Aniket Sule <span class="textbook-authors">· President, IOAA (as credited in the foreword)</span></footer>
+      <footer><a href="https://www.hbcse.tifr.res.in/people/faculty/aniket-sule" target="_blank" rel="noopener">Prof. Aniket Sule</a><small>President, International Olympiad on Astronomy and Astrophysics (IOAA)</small><small>From the foreword, original English version</small></footer>
     </blockquote>
     <div class="foreword-grid">
       <blockquote lang="bn"><p>“আনন্দের বিষয় এই যে, তারা এমন একটি বই লিখেছে যা গণনা এবং সমস্যা সমাধান শেখায়।”</p><footer>প্রফেসর আব্দুল্লাহ শামস বিন তারিক<small>পদার্থবিজ্ঞান বিভাগ, রাজশাহী বিশ্ববিদ্যালয়</small></footer></blockquote>
@@ -252,6 +268,12 @@
       <div class="smallcap">Volume II · Planned for 2027</div>
       <h4 lang="bn">জ্যোতির্বিজ্ঞানের আরও কিছু</h4>
       <p>The second volume is in development, continuing the knowledge and mathematical foundations built in <span lang="bn">জ্যোতির্বিজ্ঞানের যতকিছু</span>. It is intended to take readers further into astronomy and astrophysics, with the same emphasis on learning through reasoning and problem solving.</p>
+      <p><strong>Glimpse of the planned chapters</strong></p>
+      <ol class="textbook-chapters planned-chapters">
+        <li><span class="chapter-no">01</span><div><strong>Stellar Astrophysics</strong></div></li>
+        <li><span class="chapter-no">02</span><div><strong>Stellar Systems</strong></div></li>
+        <li><span class="chapter-no">03</span><div><strong>Galactic Astrophysics</strong></div></li>
+      </ol>
       <p><strong>Planned release:</strong> 2027.</p>
     </div>
   </div>
