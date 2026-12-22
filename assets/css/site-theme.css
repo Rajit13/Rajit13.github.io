@@ -9,7 +9,7 @@
  --site-serif:"Site Kalpurush","Site Roman","Latin Modern Roman",Georgia,serif;
  --site-bold:"Site Kalpurush","Site Sans",Arial,sans-serif;
  --site-paper:#f8f7f2;
- --site-ink:light-dark(#20242b,#edf2fa);
+ --site-ink:light-dark(#493326,#edf2fa);
  --site-nav:light-dark(#f0eee5,#121923);
  --site-line:light-dark(#cfc9b9,#47566b);
 }
@@ -49,7 +49,7 @@ html[data-site-theme="light"] .book-nav{background:var(--site-nav);border-color:
  border-radius:999px;white-space:nowrap;cursor:pointer;
 }
 .site-theme-toggle:hover{filter:brightness(1.08)}
-.site-theme-toggle:focus-visible{outline:2px solid #497fc0;outline-offset:3px}
+.site-theme-toggle:focus-visible{outline:2px solid light-dark(#9c6338,#497fc0);outline-offset:3px}
 .site-theme-toggle svg{width:17px;height:17px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .site-theme-toggle .theme-sun,.site-theme-toggle .theme-moon{display:none}
 [data-site-theme="dark"] .site-theme-toggle .theme-sun,[data-site-theme="light"] .site-theme-toggle .theme-moon{display:block}
@@ -66,3 +66,10 @@ body .btn{font-size:14px}
 .orbit-card,.graph-label,.orbit-card strong,.graph-label strong{color:#edf2fa}
 .orbit-card p,.graph-label small{color:#c7d5e8}
 html[data-site-theme="light"] .graph-toolbar,html[data-site-theme="light"] .graph-options{background:var(--site-nav);color:var(--site-ink)}
+
+/* Warm editorial day palette. Astronomy graphics keep their original scientific colours. */
+html[data-site-theme="light"] {accent-color:#88502f}
+html[data-site-theme="light"] a:focus-visible,
+html[data-site-theme="light"] button:focus-visible {outline-color:#9c6338}
+html[data-site-theme="light"] ::selection {background:#e5c7a8;color:#493326}
+html[data-site-theme="light"] body {--shadow:0 12px 35px rgba(91,60,36,.12)}

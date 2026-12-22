@@ -1,5 +1,5 @@
 @font-face{font-family:Kalpurush;src:url('./kalpurush.ttf') format('truetype');font-display:swap}
-:root{color-scheme:dark;--bg:light-dark(#f4f3ee,#0d141f);--panel:light-dark(#f0eee7,#162131);--border:light-dark(#c7c2b4,#36465a);--text:light-dark(#273240,#eff4fa);--muted:light-dark(#2f3c4d,#c0cddd);--accent:light-dark(#145a7a,#a5d8f0);--button:light-dark(#19698c,#a7daf0)}
+:root{color-scheme:dark;--bg:light-dark(#f4f3ee,#0d141f);--panel:light-dark(#f0eee7,#162131);--border:light-dark(#c7c2b4,#36465a);--text:light-dark(#493326,#eff4fa);--muted:light-dark(#624737,#c0cddd);--accent:light-dark(#784728,#a5d8f0);--button:light-dark(#8a532f,#a7daf0)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.58 Kalpurush,serif}
 .wrap{width:min(1220px,calc(100% - 36px));margin-inline:auto}
@@ -21,16 +21,16 @@ legend{color:var(--accent);font-weight:bold;font-size:1.14rem;margin:0 0 6px;pad
 label{display:block;font-size:.91rem;min-width:0}
 input:not([type=checkbox]):not([type=range]),select{font:inherit;width:100%;min-width:0;background:light-dark(#f3f1ec,#101925);color:var(--text);border:1px solid var(--border);border-radius:7px;min-height:38px;padding:5px 7px;margin-top:3px}
 input[type=date],input[type=time],input[type=number],#offset,#share-url{font-family:var(--site-serif);font-size:.87rem!important}
-input[type=checkbox],input[type=range]{accent-color:light-dark(#165b79,#87cbe9)}
+input[type=checkbox],input[type=range]{accent-color:light-dark(#784728,#87cbe9)}
 .hint,.status{display:block;color:var(--muted);font-size:.78rem;margin:3px 0}
 .hint{font-weight:normal}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .small{margin-top:9px}
-button{background:var(--button);color:light-dark(#f1f2f4,#142434);border-radius:8px;border:1px solid transparent;font:inherit;font-weight:bold;padding:7px 11px;cursor:pointer;min-height:40px}
+button{background:var(--button);color:light-dark(#f5efe5,#142434);border-radius:8px;border:1px solid transparent;font:inherit;font-weight:bold;padding:7px 11px;cursor:pointer;min-height:40px}
 button.secondary{background:light-dark(#ebe7de,#22344a);color:var(--text);border-color:light-dark(#c4beb0,#405774)}
 button:hover:not(:disabled){filter:brightness(1.08)}
 button:disabled{opacity:.5;cursor:default}
-:focus-visible{outline:2px solid light-dark(#2e7b9e,#a6e3ff);outline-offset:3px}
+:focus-visible{outline:2px solid light-dark(#8a532f,#a6e3ff);outline-offset:3px}
 .range{margin-top:9px}
 .range output{float:right;color:var(--accent);font-weight:bold}
 .range input{display:block;margin:7px 0 11px;width:100%}
