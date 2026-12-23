@@ -1,0 +1,64 @@
+% Decorative reconstruction inspired by early geocentric planetary diagrams.
+% Curves are illustrative epicycle constructions, not an observational ephemeris.
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{tikz}
+\definecolor{ink}{HTML}{725237}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,draw=ink,text=ink,line cap=round,line join=round]
+\path[use as bounding box] (-6,-6) rectangle (6,6);
+% Engraved annular scale
+\foreach \r/\w in {5.79/.50,5.71/.25,5.53/.28,5.43/.60,5.15/.36}{
+  \draw[line width=\w pt] (0,0) circle (\r);
+}
+\foreach \a in {0,1,...,359}{
+  \pgfmathtruncatemacro{\m}{mod(\a,10)}
+  \pgfmathtruncatemacro{\n}{mod(\a,5)}
+  \ifnum\m=0 \draw[line width=.32pt] (\a:5.54)--(\a:5.79);
+  \else\ifnum\n=0 \draw[line width=.20pt] (\a:5.65)--(\a:5.79);
+  \else \draw[line width=.14pt] (\a:5.71)--(\a:5.79);\fi\fi
+}
+\foreach \a in {0,15,...,345}{
+  \draw[densely dotted,line width=.25pt] (\a:0.28)--(\a:5.43);
+}
+\foreach \a/\month in {90/Jan.,60/Feb.,30/Mar.,0/Apr.,330/May,300/June,270/July,240/Aug.,210/Sept.,180/Oct.,150/Nov.,120/Dec.}{
+  \node[font=\scriptsize,rotate=\a-90] at (\a:5.31) {\month};
+}
+\foreach \a in {0,30,...,330}{
+  \node[font=\tiny,rotate=\a-90] at (\a:5.63) {\a};
+}
+% Sweeping apparent paths and eccentric outer rings.
+\foreach \a/\rx/\ry in {12/4.75/3.72,67/4.85/3.88,121/4.85/3.80}{
+  \draw[line width=.45pt,rotate=\a] (0.12,-.08) ellipse[x radius=\rx,y radius=\ry];
+}
+\draw[line width=.50pt] (.12,-.18) circle (4.58);
+\draw[line width=.25pt,densely dashed] (-.14,.16) circle (4.12);
+\draw[line width=.35pt,rotate=22] (0,0) ellipse[x radius=4.92,y radius=4.45];
+\draw[line width=.25pt] (0,0) circle (3.42);
+% Five broad retrograde loops, and twelve smaller loops.
+\draw[line width=.66pt,samples=241,domain=0:360,smooth,variable=\t]
+ plot ({2.05*cos(\t)+.86*cos(6*\t+25)},{2.05*sin(\t)+.86*sin(6*\t+25)});
+\draw[line width=.42pt,samples=481,domain=0:360,smooth,variable=\t]
+ plot ({3.38*cos(\t)+.61*cos(13*\t-17)},{3.38*sin(\t)+.61*sin(13*\t-17)});
+\draw[line width=.38pt,samples=241,domain=0:360,smooth,variable=\t]
+ plot ({4.18*cos(\t)+.44*cos(4*\t+70)},{4.18*sin(\t)+.44*sin(4*\t+70)});
+% A few small epicycle construction guides.
+\foreach \a in {27,99,171,243,315}{
+  \draw[densely dotted,line width=.25pt] (\a:2.05) circle (.86);
+  \fill[ink] (\a:2.05) circle (.017);
+}
+\foreach \a in {42,162,282}{
+  \draw[line width=.35pt] (\a:4.18) circle (.09);
+  \fill[ink] (\a:4.18) circle (.035);
+}
+% Earth at the origin and a small Sun symbol, in engraving style.
+\fill[ink] (0,0) circle (.125);
+\draw[white,line width=.25pt] (0,0) ellipse[x radius=.055,y radius=.10];
+\draw[white,line width=.25pt] (-.12,0)--(.12,0);
+\node[font=\scriptsize\itshape,above=3pt] at (0,.12) {The Earth};
+\begin{scope}[shift={(255:3.05)}]
+ \draw[line width=.42pt] (0,0) circle (.12);
+ \fill[ink] (0,0) circle (.045);
+ \foreach \a in {0,45,...,315}{\draw[line width=.32pt] (\a:.15)--(\a:.23);}
+\end{scope}
+\end{tikzpicture}
+\end{document}

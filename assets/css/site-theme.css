@@ -102,3 +102,20 @@ html[data-site-theme="light"] .feature-visual h3{color:#edf2fa}
 .site-theme-toggle .theme-label{display:none}
 .site-theme-toggle svg{width:19px;height:19px}
 @media(max-width:760px){.site-theme-toggle{width:40px;height:40px;min-height:40px}}
+
+/* Day-only, transparent TikZ engraving of historical epicycle geometry.
+   A decorative reconstruction, not a scientific orbital chart. */
+html[data-site-theme="light"] body {
+ background: url("../art/day-orbits.svg") center center / clamp(720px,95vw,1360px) auto no-repeat fixed,
+             radial-gradient(ellipse at 15% 0%,#f1eee2,transparent 30rem),
+             var(--site-paper);
+}
+@media (max-width:700px) {
+ html[data-site-theme="light"] body {
+  background-size:720px auto,auto,auto;
+  background-position:center 38%,15% 0%,center;
+ }
+}
+@media print {
+ html[data-site-theme="light"] body {background:#fff!important}
+}
