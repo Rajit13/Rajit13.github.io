@@ -112,6 +112,18 @@ a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}img{d
 }
 .mercor-honor strong{color:var(--amber)}
 .mercor-review{margin:12px 0 0;max-width:320px}.mercor-review img{width:100%;height:auto;border-radius:10px}.mercor-review figcaption{font-size:12px;color:var(--muted);margin-top:7px}
+/* Education journey: compact dated entries rather than large cards. */
+.education-journey{display:grid;gap:0}
+.education-entry{display:grid;grid-template-columns:minmax(112px,170px) minmax(0,1fr);gap:clamp(16px,3vw,36px);padding:20px 0;border-bottom:1px solid var(--border)}
+.education-entry:first-child{padding-top:4px}.education-entry:last-child{border-bottom:0;padding-bottom:0}
+.education-period{color:var(--green);font-weight:700;font-size:.92rem;padding-top:4px}
+.education-entry h3{margin:0 0 5px;font-size:1.25rem;color:var(--blue);line-height:1.35}
+.education-entry p{margin:4px 0;color:var(--muted);line-height:1.65}
+.education-entry .institution{font-weight:700;color:var(--text)}.education-entry .institution a{color:var(--blue)}
+.education-entry .education-note{font-size:.94rem}
+.education-entry strong{color:var(--text)}
+.education-icon{margin-right:.35em;font-size:.9em}
+@media(max-width:620px){.education-entry{grid-template-columns:1fr;gap:3px;padding:16px 0}.education-period{padding:0}.education-entry h3{font-size:1.14rem}}
 </style>
 <link rel="stylesheet" href="assets/css/site-theme.css?v=5">
 <script src="assets/js/site-theme.js?v=1"></script>
@@ -150,7 +162,7 @@ a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}img{d
       <div class="eyebrow">My background</div>
       <h1>From engineering student to astronomy researcher and educator.</h1>
       <p class="lead">My path into astronomy has combined self-directed learning, international Olympiads, observational training, research, scientific computing, and years of teaching students.</p>
-      <p>I completed a B.Sc. in Electrical and Electronic Engineering in 2023, while building my astronomy experience through research projects, international programs, and the Bangladesh Olympiad on Astronomy and Astrophysics.</p>
+      <p>I completed a B.Sc. in Electrical and Electronic Engineering in 2024, while building my astronomy experience through research projects, international programs, and the Bangladesh Olympiad on Astronomy and Astrophysics.</p>
       <div class="grad-goal"><i class="fas fa-graduation-cap"></i><strong>Graduate-study goal:</strong> I am actively hoping to pursue an <strong>M.Sc. or Ph.D. in Astronomy/Astrophysics</strong>. I am particularly interested in hearing from prospective supervisors and research groups working in areas connected to my research experience.</div>
       <div class="actions">
         <a class="btn primary" href="research.html">Research</a>
@@ -168,7 +180,7 @@ a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}img{d
   <section class="section searchable">
     <div class="section-head"><div><div class="eyebrow">At a glance</div><h2>Profile</h2></div><p>A compact summary of the experiences that connect the rest of this portfolio.</p></div>
     <div class="snapshot">
-      <article class="snapshot-card"><i class="fas fa-graduation-cap"></i><h3>Education</h3><p>B.Sc. in Electrical and Electronic Engineering, BAUET, 2023.</p></article>
+      <article class="snapshot-card"><i class="fas fa-graduation-cap"></i><h3>Education</h3><p>B.Sc. in Electrical and Electronic Engineering, BAUET, 2024. <a href="#education">Education journey →</a></p></article>
       <article class="snapshot-card"><i class="fas fa-atom"></i><h3>Research</h3><p>Exoplanet atmospheres, strong gravitational lensing, dark matter, and astronomy education.</p></article>
       <article class="snapshot-card"><i class="fas fa-star"></i><h3>Olympiads</h3><p>International participant, trainer, academic coordinator, and Bangladesh Team Leader since 2018.</p></article>
       <article class="snapshot-card"><i class="fas fa-book-open"></i><h3>Education & writing</h3><p>Astronomy books, Olympiad notes, observational resources, and open learning tools.</p></article>
@@ -184,6 +196,38 @@ a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}img{d
     </div>
   </section>
 
+  <section class="section searchable" id="education">
+    <div class="section-head"><div><div class="eyebrow">Academic journey</div><h2><span class="education-icon" aria-hidden="true">🎓</span>Education</h2></div></div>
+    <div class="education-journey">
+      <article class="education-entry">
+        <div class="education-period">2019–2024</div>
+        <div>
+          <h3>B.Sc. in Electrical and Electronic Engineering</h3>
+          <p class="institution"><a href="https://bauet.ac.bd/" target="_blank" rel="noopener">Bangladesh Army University of Engineering &amp; Technology (BAUET)</a> · Natore, Bangladesh</p>
+          <p><strong>Thesis:</strong> A Low-cost Radio Telescope Model for 21 cm H-line Detection<br><strong>Supervisor:</strong> Afzal Hossen, Lecturer, BAUET</p>
+        </div>
+      </article>
+      <article class="education-entry">
+        <div class="education-period">2015–2017</div>
+        <div>
+          <h3>Higher Secondary, Science (Classes 11–12)</h3>
+          <p class="institution"><a href="https://rc.gov.bd/" target="_blank" rel="noopener">Rajshahi College</a> · Rajshahi, Bangladesh</p>
+          <p><strong>HSC GPA:</strong> 5.00/5.00</p>
+          <p class="education-note">Founding Member, Rajshahi College Science Club. Honored for excellence in extracurricular activities.</p>
+        </div>
+      </article>
+      <article class="education-entry">
+        <div class="education-period">Completed 2014</div>
+        <div>
+          <h3>Primary and Secondary Education (Classes 1–10)</h3>
+          <p class="institution"><a href="https://rus.edu.bd/" target="_blank" rel="noopener">Rajshahi University School and College</a> · Rajshahi, Bangladesh</p>
+          <p><strong>JSC GPA:</strong> 5.00/5.00 &nbsp;·&nbsp; <strong>SSC GPA:</strong> 5.00/5.00. National Merit Scholar in both examinations.</p>
+          <p class="education-note">My mother, Joshna Khatun, is an Associate Professor of Biology at the institution, teaching in both its school and college sections.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
   <section class="section searchable" id="journey">
     <div class="section-head"><div><div class="eyebrow">Selected milestones</div><h2>Astronomy journey</h2></div><p>A short timeline; research details and professional travel are documented on their dedicated pages.</p></div>
     <div class="timeline">
@@ -191,7 +235,7 @@ a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}img{d
       <div class="timeline-row"><div class="timeline-year">2017</div><div class="timeline-card"><strong>🥉 IESO Bronze medal</strong><p>Represented Bangladesh at IESO 2017 in France and received a Bronze medal as a participant.</p></div></div>
       <div class="timeline-row"><div class="timeline-year">2018</div><div class="timeline-card"><strong>BDOAA &amp; Bangladesh Team Leader</strong><p>Began serving as an academic coordinator, trainer, and Bangladesh Team Leader for international astronomy Olympiads.</p></div></div>
       <div class="timeline-row"><div class="timeline-year">2020</div><div class="timeline-card"><strong>LEAPS</strong><p>Selected for the Leiden/ESA Astrophysics Program for Summer Students and worked on high-resolution exoplanet spectroscopy remotely during COVID-19.</p></div></div>
-      <div class="timeline-row"><div class="timeline-year">2023</div><div class="timeline-card"><strong>B.Sc. completed</strong><p>Completed undergraduate studies in Electrical and Electronic Engineering at Bangladesh Army University of Engineering &amp; Technology.</p></div></div>
+      <div class="timeline-row"><div class="timeline-year">2024</div><div class="timeline-card"><strong>B.Sc. completed</strong><p>Completed undergraduate studies in Electrical and Electronic Engineering at Bangladesh Army University of Engineering &amp; Technology.</p></div></div>
       <div class="timeline-row"><div class="timeline-year">2024</div><div class="timeline-card"><strong>CASSUM Research Fellow</strong><p>Worked in Gothenburg on exoplanet atmosphere modeling and synthetic observations.</p></div></div>
       <div class="timeline-row"><div class="timeline-year">2025</div><div class="timeline-card"><strong>Strong-lensing publication &amp; ISYA</strong><p>The BD Lensing project led to an A&amp;A publication, and I was selected for the 47th International School for Young Astronomers.</p></div></div>
       <div class="timeline-row"><div class="timeline-year">Oct 2025–Present</div><div class="timeline-card"><strong>Astronomy LLM Benchmarking Expert &amp; Prompt Engineer · Mercor</strong><p>Employed with the AI lab Mercor, San Francisco, USA, working on astronomy-focused LLM benchmarking and prompt engineering. I have created well over <strong>100+ astronomy benchmarking prompts</strong> so far.</p><p class="mercor-honor"><strong>2026 Gold Expert</strong></p><figure class="mercor-review"><a href="images/mercor-2026-year-in-review.png" target="_blank" rel="noopener"><img src="images/mercor-2026-year-in-review.png" width="1122" height="1418" alt="Mercor 2026 year in review for Fahim H., Gold expert, top 8% in Life, Physical, and Social Science" loading="lazy" decoding="async"></a><figcaption>Mercor · 2026 Gold Expert · <a href="images/mercor-2026-year-in-review.png" target="_blank" rel="noopener">View full-size image ↗</a></figcaption></figure></div></div>
