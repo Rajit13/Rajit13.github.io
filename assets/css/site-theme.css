@@ -106,13 +106,21 @@ html[data-site-theme="light"] .feature-visual h3{color:#edf2fa}
 /* Day-only, transparent TikZ engraving of historical epicycle geometry.
    A decorative reconstruction, not a scientific orbital chart. */
 html[data-site-theme="light"] body {
- background: url("../art/day-orbits.svg") center center / clamp(720px,95vw,1360px) auto no-repeat fixed,
+ background: url("../art/day-orbits.svg?v=2") center center / min(70vmin,600px) auto no-repeat fixed,
              radial-gradient(ellipse at 15% 0%,#f1eee2,transparent 30rem),
              var(--site-paper);
 }
+/* On the homepage, the complete engraved plate fits in the open space
+   between the introduction and the portrait instead of crossing the text. */
+@media (min-width:1150px) {
+ html[data-site-theme="light"] body:has(#intro-title) {
+  background-size:clamp(210px,19vw,285px) auto,auto,auto;
+  background-position:right calc(max(18px,(100vw - 1220px)/2) + 330px) top 174px,15% 0%,center;
+ }
+}
 @media (max-width:700px) {
  html[data-site-theme="light"] body {
-  background-size:720px auto,auto,auto;
+  background-size:min(86vw,370px) auto,auto,auto;
   background-position:center 38%,15% 0%,center;
  }
 }
