@@ -1,6 +1,6 @@
 /* বাংলা জ্যোতির্বিজ্ঞান অভিধান: ভারতীয় নক্ষত্র ও আরবি lunar mansion comparison.
    Rows are aligned by historical station order, not by identical stellar membership.
-   Columns: Bengali name | Bengali book (modernized) | constellation bn/en | Indian associated stars | Arabic mansion (transliteration) | Arabic script | English book (modern Bengali paraphrase).
+   Columns: Bangla name | Bangla book (modernized) | constellation bn/en | Indian associated stars | Arabic mansion (transliteration) | Arabic script | English book (modern Bangla paraphrase).
 */
 (()=>{
 "use strict";

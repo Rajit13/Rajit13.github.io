@@ -75,7 +75,7 @@ html[data-site-theme="light"] ::selection {background:#e5c7a8;color:#493326}
 html[data-site-theme="light"] body {--shadow:0 12px 35px rgba(91,60,36,.12)}
 
 /* Match the reference's softly rendered CMU OpenType outlines while keeping
-   Bengali metrics unchanged. Larger optically sized Latin text improves readability. */
+   Bangla metrics unchanged. Larger optically sized Latin text improves readability. */
 .term-en {font-size:16px;font-weight:500}
 
 /* Day: a restrained three-ink palette on warm paper. */
