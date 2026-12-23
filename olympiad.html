@@ -132,6 +132,35 @@ html[data-site-theme="light"] .live-sky-project svg > circle{opacity:.32}
 @media(max-width:620px){.achievement-grid{grid-template-columns:1fr}.author-bar{align-items:flex-start;flex-direction:column;padding:12px 16px}.author-links{justify-content:flex-start}.page-nav{padding:9px 16px}.page-nav .spacer{display:none}.searchbox{width:100%}.searchbox input{flex:1;width:auto}.hero{padding-top:22px}.factrow,.gallery,.notes-grid,.project-grid{grid-template-columns:1fr}.resource-head,.section-head{align-items:flex-start;flex-direction:column}.youtube-callout{align-items:flex-start;flex-direction:column}.hero h1{font-size:2.8rem}}
 
 @media(max-width:620px){.author-id a{font-size:24px!important}}
+
+/* Consistent, theme-aware hover tones for content blocks. */
+:root{
+  --card-hover-green:light-dark(#dbe8d5,#203c33);
+  --card-hover-green-border:light-dark(#87a17d,#507d69);
+  --card-hover-brown:light-dark(#eadac3,#3b2d24);
+  --card-hover-brown-border:light-dark(#b99872,#98724e);
+}
+:is(.fact,.resource,.teach-card,.panel,.notes-feature,.note-link,.youtube-callout,.project-card,.achievement-card,.logo-card,.gallery figure,.utility-card,.resource a.cta,.ytbtn,.site-menu a){
+  --card-hover-bg:var(--card-hover-green);
+  --card-hover-border:var(--card-hover-green-border);
+  transition:background-color .22s ease,border-color .22s ease;
+}
+:is(.fact,.resource.book,.panel,.achievement-card,.youtube-callout,.utility-card,.resource.book a.cta,.ytbtn,.course-grid .note-link){
+  --card-hover-bg:var(--card-hover-brown);
+  --card-hover-border:var(--card-hover-brown-border);
+}
+:is(.fact,.resource,.teach-card,.panel,.notes-feature,.note-link,.youtube-callout,.project-card,.achievement-card,.logo-card,.gallery figure,.utility-card,.resource a.cta,.ytbtn,.site-menu a):is(:hover,:focus-visible){
+  background:var(--card-hover-bg);
+  border-color:var(--card-hover-border);
+}
+:is(.resource a.cta,.note-link,.ytbtn,.site-menu a,.project-card):is(:hover,:focus-visible){
+  color:var(--text);
+  text-decoration:none;
+}
+:is(.note-link,.ytbtn,.author-social.youtube) .fa-youtube{color:light-dark(#c51d21,#ff4b4b)}
+@media(prefers-reduced-motion:reduce){
+  :is(.fact,.resource,.teach-card,.panel,.notes-feature,.note-link,.youtube-callout,.project-card,.achievement-card,.logo-card,.gallery figure,.utility-card,.resource a.cta,.ytbtn,.site-menu a){transition:none}
+}
 </style>
 <link rel="stylesheet" href="assets/css/site-theme.css?v=5">
 <script src="assets/js/site-theme.js?v=1"></script>
@@ -267,7 +296,7 @@ html[data-site-theme="light"] .live-sky-project svg > circle{opacity:.32}
         <a class="note-link" href="https://rajit13.github.io/starcharts101/" target="_blank" rel="noopener"><span>Star Charts 101 and Practices · Book + Knowledge Graph</span><i class="fas fa-external-link-alt"></i></a>
       </div>
       <h4 class="subhead">YouTube Courses</h4>
-      <div class="notes-grid" style="margin-top:0">
+      <div class="notes-grid course-grid" style="margin-top:0">
         <a class="note-link" href="https://www.youtube.com/playlist?list=PLRXKN2psl3X8" target="_blank" rel="noopener"><span>Astronomical Techniques <small>· Basics to Advanced for IOAA</small></span><i class="fab fa-youtube" aria-hidden="true"></i></a>
         <a class="note-link" href="https://youtube.com/playlist?list=PLuhFxDhkkFqU7L3Mo-ZFM8ATt5G1bdnmD&amp;si=GBsBTWR1roilUB3P" target="_blank" rel="noopener"><span>Positional Astronomy <small>· Basics to Advanced for IOAA</small></span><i class="fab fa-youtube" aria-hidden="true"></i></a>
       </div>
