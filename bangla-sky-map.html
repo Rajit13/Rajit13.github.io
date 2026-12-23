@@ -23,6 +23,33 @@
 .sky-nav-link svg{flex-shrink:0;width:22px;height:17px}
 @media(max-width:760px){.sky-nav{align-items:flex-start;gap:18px;padding:18px 0}.sky-nav-links{gap:9px;width:100%}.sky-nav-link{font-size:17px;padding:9px 13px;max-width:100%}.sky-brand small{font-size:9px;letter-spacing:1.5px}}
 @media(prefers-reduced-motion:reduce){.sky-nav-link{transition:none}}
+/* Day mode: charcoal body copy, navy structural ink, chocolate accents.
+   Scope to the interface; the generated chart retains its scientific colors. */
+html[data-site-theme="light"] .sky-nav .sky-brand{color:#193650}
+html[data-site-theme="light"] .sky-brand small,
+html[data-site-theme="light"] .brand-star{color:#86502e}
+html[data-site-theme="light"] .sky-nav-link{color:#193650;background:#f0eee5;border-color:#c9c1b2}
+html[data-site-theme="light"] .sky-nav-link:hover{color:#f8f7f2;background:#193650;border-color:#193650}
+html[data-site-theme="light"] .intro h1,
+html[data-site-theme="light"] #controls legend{color:#193650}
+html[data-site-theme="light"] .intro p:not(.eyebrow),
+html[data-site-theme="light"] #controls label,
+html[data-site-theme="light"] #controls input:not([type=checkbox]):not([type=range]),
+html[data-site-theme="light"] #controls select,
+html[data-site-theme="light"] footer{color:#25231f}
+html[data-site-theme="light"] .intro .eyebrow,
+html[data-site-theme="light"] #controls .hint,
+html[data-site-theme="light"] #controls .range output,
+html[data-site-theme="light"] .chart-panel .status,
+html[data-site-theme="light"] #projection-note{color:#86502e}
+html[data-site-theme="light"] #controls input[type=checkbox],
+html[data-site-theme="light"] #controls input[type=range]{accent-color:#86502e}
+html[data-site-theme="light"] #controls button.secondary,
+html[data-site-theme="light"] .chart-panel button.secondary{color:#674020;background:#f4e5ce;border-color:#d7c1a5}
+html[data-site-theme="light"] #controls button.secondary:hover:not(:disabled),
+html[data-site-theme="light"] .chart-panel button.secondary:hover:not(:disabled){background:#e9d6ba;color:#59371e;filter:none}
+html[data-site-theme="light"] #png{background:#193650;color:#f8f7f2}
+html[data-site-theme="light"] footer a{color:#193650}
 </style>
 <link rel="stylesheet" href="assets/css/site-theme.css?v=5">
 <script src="assets/js/site-theme.js?v=1"></script>
