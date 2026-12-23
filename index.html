@@ -154,6 +154,12 @@ img{display:block;max-width:100%}button,input{font:inherit}
 .education-entry .education-institution{color:light-dark(#25231f,#edf2fa)}
 .education-entry summary{cursor:pointer;color:var(--blue);font-size:.9rem}
 .background-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+#information .section-emoji{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-weight:400;font-style:normal;line-height:1;flex:none}
+#information .section-head h2{display:flex;align-items:center;gap:.4em}
+#information .section-head .section-emoji{font-size:1em}
+#information .background-grid .emoji-heading{display:flex;align-items:center;gap:10px;margin:0 0 10px;min-height:1.65rem;line-height:1.25}
+#information .background-grid .section-emoji{font-size:1.45rem}
+#information .background-grid .emoji-heading i{font-size:1.3rem;flex:none}
 @media(max-width:700px){.background-grid{grid-template-columns:1fr}.education-entry{padding:17px}}
 
 /* Use the complete cover rather than a cropped collage in the homepage card. */
@@ -281,7 +287,7 @@ img{display:block;max-width:100%}button,input{font:inherit}
 
   <section class="section searchable" id="information">
     <div class="section-head">
-      <div><div class="eyebrow">About my work</div><h2>Education and background</h2></div><a href="about.html">Read my background →</a>
+      <div><div class="eyebrow">About my work</div><h2><span class="section-emoji" aria-hidden="true">🎓</span>Education and background</h2></div><a href="about.html">Read my background →</a>
     </div>
     <article class="education-entry">
       <div class="education-heading"><h3>B.Sc. in Electrical and Electronic Engineering</h3><span class="education-date">2019–2024</span></div>
@@ -291,9 +297,9 @@ img{display:block;max-width:100%}button,input{font:inherit}
       <details><summary>Additional astronomy and scientific computing coursework</summary><p>Data-Driven Astronomy; Analyzing the Universe; Data Science with Python (Coursera); Introduction to Astrophysics (ASTRO 142, UoR); Machine Learning for Physics and Astronomy (Dr. Viviana Acquaviva); Introduction to Astronomy Research (Intro2Astro).</p></details>
     </article>
     <div class="info-grid background-grid">
-      <article class="info-card"><i class="fas fa-paper-plane"></i><h3>Research interests</h3><ul><li>Stellar populations and formation studies</li><li>Exoplanetary atmospheres and formation</li><li>Astronomy education</li><li>Gravitational lensing</li></ul></article>
-      <article class="info-card"><i class="fas fa-signal"></i><h3>Olympiads & outreach</h3><ul><li>IESO 2017 — 🥉 Bronze medal as participant</li><li>Bangladesh Team Leader, IOAA 2018–Present</li><li>Co-founder, BDOAA</li><li>Observational astronomy outreach</li></ul></article>
-      <article class="info-card" id="reading"><i class="fas fa-chalkboard-teacher"></i><h3>Teaching</h3><p>I develop Olympiad-focused astronomy lectures, notes, solved problems, and observational resources for students preparing for national and international competitions.</p><a href="olympiad.html#notes">Browse my notes →</a></article>
+      <article class="info-card"><h3 class="emoji-heading"><i class="fas fa-paper-plane" aria-hidden="true"></i>Research interests</h3><ul><li>Stellar populations and formation studies</li><li>Exoplanetary atmospheres and formation</li><li>Astronomy education</li><li>Gravitational lensing</li></ul></article>
+      <article class="info-card"><h3 class="emoji-heading"><span class="section-emoji" aria-hidden="true">🏅</span>Olympiads & outreach</h3><ul><li>IESO 2017 — 🥉 Bronze medal as participant</li><li>Bangladesh Team Leader, IOAA 2018–Present</li><li>Co-founder, BDOAA</li><li>Observational astronomy outreach</li></ul></article>
+      <article class="info-card" id="reading"><h3 class="emoji-heading"><span class="section-emoji" aria-hidden="true">📒</span>Teaching</h3><p>I develop Olympiad-focused astronomy lectures, notes, solved problems, and observational resources for students preparing for national and international competitions.</p><a href="olympiad.html#notes">Browse my notes →</a></article>
     </div>
   </section>
 
