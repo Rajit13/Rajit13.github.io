@@ -133,9 +133,9 @@ html[data-site-theme="dark"] body::before {
 /* Match the research page's night-sky glow everywhere. Anchor it to the
    viewport so the blue and teal light remains visible on long pages. */
 html[data-site-theme="dark"] body {
- background:radial-gradient(circle at 15% 10%,rgba(72,123,255,.18),transparent 30rem),
-            radial-gradient(circle at 85% 16%,rgba(125,79,255,.12),transparent 28rem),
-            radial-gradient(circle at 72% 82%,rgba(46,201,190,.13),transparent 36rem),
+ background:radial-gradient(circle at 15% 10%,rgba(72,123,255,.095),transparent 30rem),
+            radial-gradient(circle at 85% 16%,rgba(125,79,255,.045),transparent 28rem),
+            radial-gradient(circle at 72% 82%,rgba(46,201,190,.075),transparent 36rem),
             linear-gradient(180deg,#040811 0%,#07111f 47%,#050a13 100%);
  background-attachment:fixed;
 }
