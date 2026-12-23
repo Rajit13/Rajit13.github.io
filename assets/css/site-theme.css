@@ -106,7 +106,7 @@ html[data-site-theme="light"] .feature-visual h3{color:#edf2fa}
 /* Day-only, subtle corner ornament based on historical planetary epicycles.
    Fixed across the page; the original night star field is unaffected. */
 html[data-site-theme="light"] body {
- background: url("../art/day-orbits.svg?v=3") left -14vw bottom -22vh / clamp(740px,68vw,1100px) auto no-repeat fixed,
+ background: url("../art/day-orbits.svg?v=4") left -14vw bottom -22vh / clamp(740px,68vw,1100px) auto no-repeat fixed,
              radial-gradient(ellipse at 15% 0%,#f1eee2,transparent 30rem),
              var(--site-paper);
 }
