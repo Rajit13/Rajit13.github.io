@@ -55,7 +55,9 @@ a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}.wrap
 .skymap-months li{min-width:0;border:1px solid var(--border);border-radius:9px;overflow:hidden}
 .skymap-months a,.skymap-pending{display:flex;flex-direction:column;gap:4px;padding:12px 14px}
 .skymap-months a{height:100%;background:light-dark(#f0ede6,#18342f);color:light-dark(#624737,#baf3dc)}
-.skymap-months a:hover{background:light-dark(#ebe8df,#21473f);text-decoration:none}
+.skymap-months a,.monthly-skymaps .star-book-button{transition:background-color .18s ease,color .18s ease,border-color .18s ease}
+.skymap-months a:hover,.skymap-months a:focus-visible{background:light-dark(#dbe8d5,#285349);color:light-dark(#294738,#e3ffef);text-decoration:none}
+.monthly-skymaps .star-book-button:hover,.monthly-skymaps .star-book-button:focus-visible{background:light-dark(#eadac3,#49372c);color:light-dark(#624020,#ffe8cc);border-color:light-dark(#bb9471,#9a7859);text-decoration:none}
 .skymap-months a:focus-visible{outline:2px solid var(--blue);outline-offset:-3px}
 .skymap-months strong{font-size:1.15rem}
 .skymap-months span{font-size:.85rem}
