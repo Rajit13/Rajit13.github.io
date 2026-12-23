@@ -106,7 +106,7 @@ html[data-site-theme="light"] .feature-visual h3{color:#edf2fa}
 /* Day-only, subtle corner ornament based on historical planetary epicycles.
    Fixed across the page; the original night star field is unaffected. */
 html[data-site-theme="light"] body {
- background: url("../art/day-orbits.svg?v=4") left -14vw bottom -22vh / clamp(740px,68vw,1100px) auto no-repeat fixed,
+ background: url("../art/day-orbits.svg?v=5") left -14vw bottom -22vh / clamp(740px,68vw,1100px) auto no-repeat fixed,
              radial-gradient(ellipse at 15% 0%,#f1eee2,transparent 30rem),
              var(--site-paper);
 }
@@ -119,3 +119,13 @@ html[data-site-theme="light"] body {
 @media print {
  html[data-site-theme="light"] body {background:#fff!important}
 }
+
+/* A richer night field: fine point stars and occasional four-point sparkles.
+   Only the decorative layer changes; the night palette stays the same. */
+html[data-site-theme="dark"] body::before {
+ content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+ background-image:url("../art/night-stars.svg");
+ background-repeat:repeat;background-size:860px 640px;
+ background-position:center center;opacity:1;
+}
+@media print {html[data-site-theme="dark"] body::before{display:none}}
